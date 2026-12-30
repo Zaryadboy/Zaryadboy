@@ -1,0 +1,13 @@
+// Diqqat rejimi, kitob hisobi, tez eslatmalar
+const fs=require('fs'),path=require('path'),{ROOT}=require('./config'),{rd,wr}=require('./fayl'),{kun}=require('./reja');
+let f=null;const K=n=>{const d=new Date();d.setDate(d.getDate()-n);return kun(d)};
+const son=(x,a,b)=>Number.isFinite(+x)&&+x>=a&&+x<=b?+x:null;
+function boshla(ish,dam,ayt){ish=son(ish,1,180)||25;dam=son(dam,1,60)||5;toxta();const t=f={ish,tugaydi:Date.now()+ish*6e4,holat:'ish'};t.t=setTimeout(()=>{const h=rd('hisob.json',{});h[kun()]={...h[kun()],diqqat:(h[kun()]?.diqqat||0)+ish};wr('hisob.json',h);t.holat='dam';t.tugaydi=Date.now()+dam*6e4;ayt(`${ish} daqiqa tugadi, zo‘r ishladingiz! ${dam} daqiqa dam oling.`);t.t=setTimeout(()=>{if(f===t)f=null;ayt('Tanaffus tugadi. Yana boshlaymizmi?')},dam*6e4)},ish*6e4);return{boshlandi:ish+' daqiqa',keyin_tanaffus:dam+' daqiqa'}}
+function toxta(){if(!f)return{holat:'diqqat rejimi yoqilmagan'};clearTimeout(f.t);f=null;return{toxtatildi:true}}
+const holat=()=>({...(f?{holat:f.holat,qoldi_daqiqa:Math.ceil((f.tugaydi-Date.now())/6e4)}:{holat:'yoqilmagan'}),bugun_daqiqa:rd('hisob.json',{})[kun()]?.diqqat||0});
+function oqidim(bet,daq,kitob){bet=son(bet,1,2000)||0;daq=son(daq,1,1440)||0;if(!bet&&!daq)return{xato:'necha bet yoki necha daqiqa?'};const h=rd('hisob.json',{}),x=h[kun()]={...h[kun()]};x.bet=(x.bet||0)+bet;x.daq=(x.daq||0)+daq;if(kitob)x.kitob=[...new Set([...(x.kitob||[]),String(kitob).slice(0,80)])];wr('hisob.json',h);return{yozildi:{bet,daqiqa:daq},...kitoblar()}}
+function kitoblar(){const h=rd('hisob.json',{}),o=k=>h[k]&&(h[k].bet||h[k].daq);let s=0,i=o(K(0))?0:1;while(o(K(i))){s++;i++}const w=[...Array(7)].map((_,j)=>h[K(j)]||{}),j=(a,k)=>a.reduce((n,x)=>n+(x[k]||0),0);return{bugun:{bet:h[K(0)]?.bet||0,daqiqa:h[K(0)]?.daq||0},hafta:{bet:j(w,'bet'),daqiqa:j(w,'daq'),kitoblar:[...new Set(w.flatMap(x=>x.kitob||[]))]},ketma_ket_kun:s}}
+const D=path.join(ROOT,'eslatmalar'),F=()=>path.join(D,kun().slice(0,7)+'.txt');
+function yoz(m){m=String(m||'').trim().slice(0,4000);if(!m)return{xato:'matn bo‘sh'};fs.mkdirSync(D,{recursive:true});const d=new Date();fs.appendFileSync(F(),`[${kun()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}] ${m}\r\n`);return{yozildi:m.slice(0,80),fayl:F()}}
+function top(s){s=String(s||'').toLowerCase().trim();let l=[];try{for(const n of fs.readdirSync(D).filter(x=>/^\d{4}-\d\d\.txt$/.test(x)).sort())l.push(...fs.readFileSync(path.join(D,n),'utf8').split(/\r?\n(?=\[)/).map(x=>x.trim()).filter(Boolean))}catch{}return{eslatmalar:l.filter(x=>!s||x.toLowerCase().includes(s)).slice(-15).reverse()}}
+module.exports={boshla,toxta,holat,oqidim,kitoblar,yoz,top,F};

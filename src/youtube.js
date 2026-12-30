@@ -1,0 +1,17 @@
+// YouTube: qidiradi, ko'rishlar soni bo'yicha eng mashhurini tanlab qo'yadi. Oxirgi ro'yxat eslab qolinadi ("ikkinchisini qo'y")
+const {http}=require('./http'),{shell}=require('electron'),kuy=require('./kuy');let oxirgi=[];
+const son=t=>{const m=String(t||'').replace(/[\s\u00a0\u202f]/g,'').match(/([\d.,]+)(K|M|B|ming|mln|mlrd|тыс|млн|млрд)?/i);if(!m)return 0;const k={k:1e3,ming:1e3,'тыс':1e3,m:1e6,mln:1e6,'млн':1e6,b:1e9,mlrd:1e9,'млрд':1e9}[(m[2]||'').toLowerCase()];return Math.round(k?parseFloat(m[1].replace(',','.'))*k:+m[1].replace(/[.,]/g,''))||0};
+// "{" dan boshlab mos yopilgan qavsgacha
+function obyekt(s,i){let d=0,q=false;for(let j=i;j<s.length&&j<i+60000;j++){const c=s[j];if(q){if(c==='\\')j++;else if(c==='"')q=false}else if(c==='"')q=true;else if(c==='{')d++;else if(c==='}'&&!--d)return s.slice(i,j+1)}return null}
+const mt=x=>x?.simpleText||(x?.runs||[]).map(r=>r.text).join('')||'';
+function ajrat(h){const o=[],k=new Set();for(const m of h.matchAll(/"videoRenderer":\{/g)){let v;try{v=JSON.parse(obyekt(h,m.index+16))}catch{continue}if(!v?.videoId||k.has(v.videoId))continue;k.add(v.videoId);o.push({id:v.videoId,nom:mt(v.title),kanal:mt(v.ownerText)||mt(v.longBylineText),korishlar:son(mt(v.viewCountText)||mt(v.shortViewCountText)),uzunligi:mt(v.lengthText)})}
+ if(!o.length)for(const m of h.matchAll(/"lockupViewModel":\{/g)){let v;try{v=JSON.parse(obyekt(h,m.index+18))}catch{continue}const id=v?.contentId;if(!id||!/^[\w-]{11}$/.test(id)||k.has(id))continue;k.add(id);const e=v.metadata?.lockupMetadataViewModel,q=(e?.metadata?.contentMetadataViewModel?.metadataRows||[]).flatMap(r=>(r.metadataParts||[]).map(p=>p.text?.content||''));o.push({id,nom:e?.title?.content||'',kanal:q[0]||'',korishlar:son(q.find(x=>/view|просм|ko.rish/i.test(x))),uzunligi:''})}
+ return o.filter(x=>x.nom)}
+async function izla(s){const r=await http('https://www.youtube.com/results?hl=en&gl=US&search_query='+encodeURIComponent(s),{signal:AbortSignal.timeout(9000),headers:{'accept-language':'en-US,en;q=0.9'}});return ajrat(await r.text())}
+const qisqa=(x,i)=>({raqam:i+1,nom:x.nom.slice(0,90),kanal:x.kanal,korishlar:x.korishlar,uzunligi:x.uzunligi});
+async function qoy(x){kuy.eslab(x.id);await shell.openExternal('https://www.youtube.com/watch?v='+x.id);return{qoyildi:x.nom,kanal:x.kanal,...(x.korishlar?{korishlar:x.korishlar}:{})}}
+async function bajar(a){const s=String(a.soz||'').trim().slice(0,150);if(a.amal==='raqam'){const x=oxirgi[(a.son|0)-1];return x?qoy(x):{xato:oxirgi.length?`Ro‘yxatda ${oxirgi.length} ta video bor`:'Avval qidiring'}}if(!s)return{xato:'Nimani qidiray?'};
+ let l=[];try{l=await izla(s)}catch{}if(!l.length){if(a.amal==='qidir'){await shell.openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(s));return{ochildi:true}}const id=await kuy.top(s);if(!id)return{xato:'YouTube javob bermadi'};return qoy({id,nom:s,kanal:''})}
+ const dq=x=>String(x.uzunligi||'').split(':').reduce((q,z)=>q*60+ +z,0)/60;if(a.amal==='mashhur'&&/dars|kurs|course|tutorial|o.rgan|урок/i.test(s)){const u=l.filter(x=>dq(x)>=15);if(u.length>=3)l=u}/* dars so'ralsa, qisqa roliklar emas */oxirgi=a.amal==='mashhur'?[...l.slice(0,20)].sort((x,y)=>y.korishlar-x.korishlar):l.slice(0,20);if(a.amal==='qidir'){await shell.openExternal('https://www.youtube.com/results?search_query='+encodeURIComponent(s));return{ochildi:true,topilgani:oxirgi.slice(0,5).map(qisqa)}}
+ return{...await qoy(oxirgi[0]),boshqalari:oxirgi.slice(1,4).map((x,i)=>({...qisqa(x,i+1)}))}}
+module.exports={bajar,ajrat,son};

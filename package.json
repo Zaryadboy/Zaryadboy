@@ -1,0 +1,1 @@
+{"name":"zaryadboy","productName":"Zaryadboy","version":"1.0.0","description":"Ekranda yuradigan o'zbekcha yordamchi","main":"src/main.js","scripts":{"start":"electron .","setup":"node src/setup.js"},"dependencies":{"electron":"39.8.10","msedge-tts":"2.1.1","vosk-browser":"0.0.8"}}

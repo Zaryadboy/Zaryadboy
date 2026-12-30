@@ -1,0 +1,3 @@
+// Tasdiq faqat akkaunt, parol, tashqariga yuborish va qaytarib bo'lmaydigan ishda so'raladi. Shu ro'yxatdagi mahalliy ishlar darrov bajariladi
+const ERKIN=/^(Faylni o‘qiymi|Rejaga yoz|Buyruqni saqla|Shuni eslab|Shu matnni .+ ichiga yozaymi|Fayl yarat|Papka yarat|Ko‘chiraymi|\d+ ta faylni ajrat|Ortga qaytar|Yopaymi|Jadvalga qo‘sh|Ko‘nikmani yangila|Shu ko‘nikmani saqla|Loyihani o‘qi|Kodni tuzat|Oxirgi tuzatishni ortga|Dars ovozini|Pleylistdan olib|Taqvimga qo‘sh|GitHub faylini|Ekranni AI|Ekraningizni ko‘r|Sichqoncha va klaviatura|Enter bosaymi)/;
+module.exports={erkin:t=>ERKIN.test(String(t||''))};

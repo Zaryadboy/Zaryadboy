@@ -1,0 +1,24 @@
+# Hammasi yopiq, faqat quyidagilar GitHub'ga chiqadi. Kalitlar, yozishmalar va shaxsiy ma'lumot hech qachon chiqmaydi
+/*
+!/.gitignore
+!/.env.example
+!/README.md
+!/LOYIHA.md
+!/OQING.txt
+!/package.json
+!/*.bat
+!/*.ps1
+!/*.vbs
+!/src/
+!/ui/
+!/bulut/
+!/bulut-manba/
+!/ovoz-kod/
+!/qongiroq-kod/
+# yig'iladigan va vaqtinchalik fayllar
+.env
+.wrangler/
+*.log
+__pycache__/
+/bulut-manba/*.gen.js
+/bulut-manba/worker.eski.txt

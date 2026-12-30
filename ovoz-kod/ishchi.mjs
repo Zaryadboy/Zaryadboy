@@ -1,0 +1,15 @@
+// Alohida jarayon: Gapiring modeli shu yerda ishlaydi, robotning o'zi sekinlashmaydi. Gapiring by Gapi (gapi.uz), CC BY 4.0
+import {Gapiring} from './gapiring/index.js';import * as lame from './lamejs.mjs';import os from 'node:os';
+try{if(process.parentPort)os.setPriority(0,os.constants.priority.PRIORITY_ABOVE_NORMAL)}catch{}
+const P=process.parentPort,Mp3=lame.Mp3Encoder||lame.default?.Mp3Encoder;let tts=null,bekor=new Set(),q=Promise.resolve();
+const i16=f=>{const o=new Int16Array(f.length);for(let i=0;i<f.length;i++)o[i]=Math.max(-1,Math.min(1,f[i]))*32767;return o};
+// Model har gapning boshi va oxiriga uzun jimlik qo'yadi: ortig'i kesiladi, gaplar ketma-ket oqib boradi
+const F=240,kuch=(b,i)=>{let s=0;for(let j=0;j<F;j++)s+=b[i+j]*b[i+j];return Math.sqrt(s/F)};
+export class Zich{constructor(ich=12,oxir=7){this.ich=ich;this.oxir=oxir;this.q=new Float32Array(0);this.j=[];this.bosh=true}
+ chiq(l){const n=l.reduce((s,x)=>s+x.length,0),o=new Float32Array(n);let k=0;for(const x of l){o.set(x,k);k+=x.length}return o}
+ qosh(x){const b=new Float32Array(this.q.length+x.length);b.set(this.q);b.set(x,this.q.length);const o=[];let i=0;for(;i+F<=b.length;i+=F){const f=b.slice(i,i+F);if(kuch(b,i)<.006){this.j.push(f);if(this.bosh&&this.j.length>4)this.j.shift();continue}if(this.j.length){const n=this.j.length;o.push(...(this.bosh||n<=this.ich?this.j:[...this.j.slice(0,this.ich-4),...this.j.slice(-4)]));this.j=[]}this.bosh=false;o.push(f)}this.q=b.slice(i);return this.chiq(o)}
+ tugat(){const o=this.bosh?[]:this.j.slice(0,this.oxir);this.j=[];this.q=new Float32Array(0);return this.chiq(o)}}
+async function gap(m){if(bekor.has(m.id))return P.postMessage({id:m.id,tugadi:1});const c=new AbortController(),t=Date.now();let k=0,birinchi=0;const b=[],z=new Zich(m.o?.manner==='book'?20:12,m.o?.manner==='book'?16:7),ber=x=>{if(!x.length)return;if(!birinchi)birinchi=Date.now()-t;k+=x.length;const p=i16(x);if(m.mp3)b.push(p);else P.postMessage({id:m.id,pcm:new Uint8Array(p.buffer)})};try{for await(const x of tts.stream(m.matn,{pause:.05,...m.o,signal:c.signal})){if(bekor.has(m.id)){c.abort();break}ber(z.qosh(x));if(k>24000*(2.5+m.matn.length*.13)){c.abort();break}/* model adashib cho'zib yuborsa, kesiladi */}if(!bekor.has(m.id))ber(z.tugat())}catch(e){if(!bekor.has(m.id))return P.postMessage({id:m.id,xato:String(e.message||e)})}
+ let mp3;if(m.mp3&&!bekor.has(m.id)){const e=new Mp3(1,24000,64),o=[];for(const p of b)for(let i=0;i<p.length;i+=1152){const r=e.encodeBuffer(p.subarray(i,i+1152));if(r.length)o.push(Buffer.from(r))}const z=e.flush();if(z.length)o.push(Buffer.from(z));mp3=new Uint8Array(Buffer.concat(o))}
+ bekor.delete(m.id);P.postMessage({id:m.id,tugadi:1,mp3,birinchi,jami:Date.now()-t,s:k/24000})}
+P?.on('message',({data:m})=>{if(m.yukla)q=q.then(async()=>{const t=Date.now();tts=await Gapiring.load({base:m.yukla,threads:Math.max(1,Math.min(4,os.cpus().length-1))});P.postMessage({tayyor:Date.now()-t})}).catch(e=>P.postMessage({yuklanmadi:String(e.message||e)}));else if(m.bekor){for(const i of m.bekor)bekor.add(i)}else q=q.then(()=>gap(m))});

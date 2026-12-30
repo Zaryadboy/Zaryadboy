@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer:i}=require('electron');contextBridge.exposeInMainWorld('st',{holat:()=>i.invoke('st-holat'),saqla:(id,b,s)=>i.invoke('st-saqla',id,b,s),oqi:id=>i.invoke('st-oqi',id),egasi:(n,m)=>i.invoke('st-egasi',n,m),papka:()=>i.send('st-papka')});

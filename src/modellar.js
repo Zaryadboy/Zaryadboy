@@ -1,0 +1,6 @@
+// Google eski modelni o'chirsa ham robot ishlayversin: haftada bir marta mavjud modellarni so'rab, zaxiraga qo'shadi
+const {rd,wr}=require('./fayl'),{http,log}=require('./http');
+const son=n=>+(n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0,tart=(a,b)=>son(b)-son(a)||a.length-b.length;
+function ajrat(l){const nm=x=>x.name.replace(/^models\//,''),ok=x=>/^gemini-\d/.test(nm(x))&&!/tts|image|embed|robotics|computer|translat|customtools/i.test(nm(x)),m=x=>x.supportedGenerationMethods||[];return{live:l.filter(x=>ok(x)&&m(x).includes('bidiGenerateContent')).map(nm).sort(tart).slice(0,3),matn:l.filter(x=>ok(x)&&m(x).includes('generateContent')&&/flash/.test(nm(x))&&!/live|audio/.test(nm(x))).map(nm).sort((a,b)=>/lite/.test(b)-/lite/.test(a)||tart(a,b)).slice(0,4)}}
+async function yangila(key){const k=rd('modellar.json',{});if(!key||Date.now()-(k.t||0)<7*864e5)return;try{const r=await http('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',{headers:{'x-goog-api-key':key},signal:AbortSignal.timeout(15000)});if(r.ok){const x=ajrat((await r.json()).models||[]);if(x.live.length||x.matn.length)wr('modellar.json',{...x,t:Date.now()})}}catch(e){log('modellar',e)}}
+module.exports={yangila,ajrat};

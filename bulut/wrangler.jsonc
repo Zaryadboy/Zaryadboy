@@ -1,0 +1,12 @@
+{
+  "name": "zaryadboy",
+  "main": "worker.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "browser": { "binding": "BROWSER" },
+  "durable_objects": { "bindings": [ { "name": "BOT", "class_name": "Bot" }, { "name": "RELE", "class_name": "Rele" }, { "name": "KOTIB", "class_name": "Kotib" } ] },
+  "migrations": [ { "tag": "v1", "new_sqlite_classes": ["Bot", "Rele"] }, { "tag": "v2", "new_sqlite_classes": ["Kotib"] } ],
+  "observability": { "enabled": false }
+}

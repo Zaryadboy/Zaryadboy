@@ -1,0 +1,168 @@
+ZARYADBOY - noutbukdagi yordamchi
+
+ISHGA TUSHIRISH
+1. Ornatish.bat ni ikki marta bosing (Node.js kerak: https://nodejs.org).
+2. Robot o'zi ochiladi va Gemini kalitini so'raydi: "Kalit olish" ni bosing,
+   kalitni nusxalab, oynaga qo'ying va "Saqlash" ni bosing. Hech kimga bermang.
+3. Keyin istalgan payt Zaryadboy.vbs bilan ochiladi.
+
+ISHLATISH
+- "Zaryadboy" deng: suhbat ochiladi. Keyin ismini takrorlamay gapiravering.
+- Ish ketayotganda ham gapiring: eshitadi va ishni davom ettiradi.
+- Noto'g'ri tushunsa: "yo'q, men ... dedim" deng, eslab qoladi (xotira.json, shu noutbukda; suhbatda Google ga ham ketadi).
+- "To'xta" - ishni to'xtatadi. "Dam ol" - uxlaydi. 3 daqiqa javob bo'lmasa, o'zi uxlaydi.
+- Ctrl+Alt+Z yoki robotni bosish: uyg'otadi / uxlatadi. Ikki marta bosish: yozib buyurish. Sudrash: ko'chirish.
+- Soat yonidagi belgi (o'ng tugma): o'lchami, "Doim tinglasin", mikrofon, avto yonish, chiqish.
+
+TELEGRAMDAN BOSHQARISH
+1. @BotFather dan ALOHIDA bot oching, tokenini .env dagi TELEGRAM_BOT_TOKEN ga yozing.
+2. Soat yonidagi belgi (o'ng tugma) - "Telegramni ulash". Chiqqan 6 xonali kodni botga yuboring.
+3. Botga ovozli xabar yuboring yoki yozing. Noutbuk yoniq bo'lishi kerak. To'xtatish: /stop
+
+REJA VA BUYRUQLAR
+- "Rejamga yoz: soat 3 da yapon tili" - o'sha payt eslatadi. "Bugun nima rejam bor?"
+- "Dars vaqti", "Kod vaqti", "Dam olish vaqti" - bir nechta ishni birdan qiladi. O'zgartirish: "Dars vaqti desam, ... qil".
+- Tonggi xabar: ertalab 5-12 orasida noutbuk birinchi yonganda. Shahar .env da: SHAHAR=Tashkent
+
+YANGI IMKONIYATLAR
+- "So'z mashqi": 5 ta yaponcha so'z so'raydi, xatolaringizni ertaga takrorlaydi. "Yangi so'z qo'sh: neko, mushuk".
+- "Yaponcha gaplashamiz" / "o'zbekchaga qayt".
+- Konspekt: botga PDF yoki rasm yuboring, yoki "falon faylni xulosa qil" deng (14 MB gacha).
+- "Bu xato nima?": ekrandagi kod xatosini tushuntiradi.
+- "Falon qo'shiqni mp3 qilib tashla": noutbukdagi fayl yoki erkin litsenziyali musiqa; bo'lmasa havolasi.
+- "25 daqiqa ishlayman", "Bugun 40 bet o'qidim", "Yozib qo'y: ...", "Batareya qancha?", "Noutbukni qulfla".
+- Ma'lumotlar shu papkada: lugat.json, hisob.json, eslatmalar, postlar.json. Qila olmagan ishlari: istaklar.txt
+
+SPOTIFY'NI ULASH (Premium, bir marta)
+1. Soat yonidagi belgi (o'ng tugma) - "Spotify'ni ulash" - "Saytni ochish". developer.spotify.com ga kiring.
+2. "Create app": nomi Zaryadboy, Redirect URI: http://127.0.0.1:8899/callback , "Web API" ni belgilang, saqlang.
+3. Client ID ni nusxalab robotga qo'ying, "Ulash", brauzerda "Agree". Client secret KERAK EMAS.
+Keyin: "Lofi qo'y", "Yoqtirganlarimni qo'y", "Bu qo'shiq yoqdi", "Dars uchun pleylist tuz", "Musiqani telefonga o'tkaz".
+
+GOOGLE
+"Google'dan ... qidir", "... ni topib ayt", "Toshkentdan Samarqandga yo'lni ko'rsat", "Shuni yaponchaga tarjima qil", "Ustozga xat yoz" (yubormaydi, to'ldiradi), "Yangi tab", "Tabni yop", "Orqaga".
+
+INTERNETDAN IZLASH
+- "... ni topib ayt" - tez javob. "To'liq ro'yxatini top", "4-dars lug'atini hammasini yubor" - bir nechta saytni o'qib, manbalari bilan yozadi (20-60 soniya).
+- Yaxshiroq natija uchun: soat yonidagi menyu - "Internet qidiruvini kuchaytirish" - app.tavily.com dagi bepul kalit.
+- Savolingiz qidiruv saytiga, topilgan matnlar Google AI ga boradi.
+
+TASDIQ
+Alohida oyna chiqadi: "Ha, bajar" ni bosing yoki Ctrl+Alt+Y (yo'q: Ctrl+Alt+N). Oddiy ishlarda "ha" desangiz ham bo'ladi.
+"Boshqa so'rama, doim ruxsat" belgisi ekran va sichqoncha uchun ishlaydi. O'chirish: soat yonidagi menyu.
+MUSIQA: "pauza", "davom et", "keyingisi" - YouTube va Spotify uchun bir xil.
+
+O'QISH VA KOD
+- "Minna no Nihongo 1, 4-darsni o'rganamiz", "keyingi 10", "test qil". Telegramda test tugmalar bilan.
+- "Bugungi kanji": har kuni 5 ta, 8:00 dan keyin o'zi ham yuboradi.
+- "Darsni yozib ol" (ustozdan ruxsat oling!). Tugatish: robotni bosing. Yozuv va konspekt: darslar papkasida.
+- Kechki hisobot 21:00 dan keyin. O'chirish: soat yonidagi menyu.
+- "Falon loyihamni tekshir", "2-sini tuzat", "ortga qaytar". Eski nusxalar: zaxira papkasida.
+
+POST VA RASM
+- "Falon haqida post yoz", keyin "shunga rasm tayyorla" (past bo'yli; "kvadrat qil", "boshqa variant"). Rasmlar: rasmlar papkasida.
+- Telegramda istalgan postga javob berib "shunga rasm qil" desangiz ham bo'ladi. Kanalga faqat tasdiqdan keyin chiqadi.
+- Qiyin savollar: "chuqur o'ylab ayt".
+- Fayllar yangilansa, robot bo'sh paytida o'zi qayta yonadi.
+
+ULANISHLAR (soat yonidagi belgi, o'ng tugma - Ulanishlar)
+- Bilim bazasi: "bilim" papkasiga PDF, Word, PowerPoint, EPUB, txt tashlang yoki botga fayl/rasm yuborib "bazaga qo'sh" deb yozing. Keyin: "Konspektimda ... haqida nima bor?" Fayllar noutbukda qoladi, savolga mos parchalar Google AI ga boradi. Skaner PDF ni botga yuboring: matnga aylantiradi (14 MB gacha).
+- Google Taqvim va Gmail: menyudagi "Kodni nusxalash" - script.google.com da yangi loyiha - eski kod o'rniga qo'yish - Deploy > New deployment > Web app; Execute as: Me; Who has access: Anyone - Deploy - ruxsat berish - Web app URL ni robotga qo'yish. Ichida maxfiy kalit bor: kodni ham, manzilni ham hech kimga bermang. Uzish: script.google.com da Deploy > Manage deployments > Archive.
+- GitHub: fine-grained kalit, faqat Read-only ruxsatlar. "Bugun kod yozdimmi?", "Nega build yiqildi?"
+- Tavily: "Internet qidiruvini kuchaytirish".
+
+BULUT (noutbuk o'chiq bo'lsa ham ishlaydi)
+- O'rnatish: Bulut.bat ni ikki marta bosing, brauzerda bepul Cloudflare hisobiga kirib "Allow" bosing. Yangi kalit ulasangiz (Tavily, Google), Bulut.bat ni yana bir marta bosing.
+- Noutbuk yoniq: hammasini noutbuk qiladi. O'chiq: post, rasm, kanalga chiqarish, eslatma, reja, ob-havo, taqvim, xat, savollarga bulut javob beradi (boshida bulut belgisi).
+- Dastur ochish, fayl, ekran, musiqa kabi ishlar navbatga tushadi va noutbuk yonganda so'rab bajariladi.
+- Kalitlaringiz Cloudflare hisobingizda maxfiy saqlanadi. O'chirish: dash.cloudflare.com - Workers - zaryadboy - Delete, keyin .env dan BULUT_URL qatorini o'chiring.
+
+POST RASMLARI VA CLAUDE
+- Rasm 12 xil ko'rinishdan postga mosini tanlaydi va oxirgi 3 tasini takrorlamaslikka harakat qiladi. Istakni aytish mumkin: "ikki kodni solishtirib chiz", "tungi uslubda", "robotni qo'sh".
+- Claude yozsin desangiz (pullik, ixtiyoriy): o'ng tugma - Ulanishlar - "Post va rasmni Claude yozsin". Keyin Bulut.bat ni qayta bosing. Claude ishlamay qolsa, Gemini davom etadi. Uzish: .env dan CLAUDE_API_KEY qatorini o'chiring va Bulut.bat ni qayta bosing.
+
+KATTA ISHLAR (yangi)
+- Katta ish: "5 ta bepul Python kursini solishtirib, jadval qilib faylga yoz". Reja tuzadi, fonda bajaradi, o'zi tekshiradi, natijani beradi. "Qayerga yetdi?" va "ishni to'xtat" desangiz bo'ladi, telefonda /stop.
+- Saytda ishlash: "falon saytdan eng arzonini top". Alohida "Zaryadboy brauzeri" oynasida o'zi bosadi va yozadi. Saytga kirish kerak bo'lsa, o'sha oynada o'zingiz kirasiz. Yuborish, o'chirish kabi tugmalardan oldin so'raydi, to'lov va parolga tegmaydi. Bu oynada bank va to'lov saytlariga kirmang.
+- Jadval: "har kuni 8:00 da AI yangiliklarini yig'ib yubor", "jadvalimni ko'rsat", "2-sini o'chir". Noutbuk yoniq bo'lishi kerak.
+- O'rganish: katta ish tugagach "shuni o'rganib ol" deng, keyin nomi bilan so'raysiz. "Ko'nikmalaring" - ro'yxati.
+- Dastur tugmalari: "Telegramda qidiruvni bos". Tugmani nomi bilan topadi.
+- MCP ulagichlar: o'ng tugma - Ulanishlar - MCP ulagichlar. GitHub'dagi tayyor MCP serverlarni mcp.json ga yozasiz. Bular begona dasturlar: faqat ishonchlisini qo'shing.
+
+POSTNI VAQTGA QO'YISH
+- "Shu postni ertaga 10:00 da kanalga chiqar", "navbatda qaysi postlar bor", "2-sini bekor qil". Navbat bulut va noutbukda bitta.
+- Tayyor post: botga rasmni yuboring, tagiga matnini yozing. Qachon chiqarishni tugma bilan so'raydi.
+
+PULT, XOTIRA, ZAXIRA, HAFTALIK REJA
+- Pult: Telegramda pastdagi tugmalar (musiqa, ovoz, ekran, qulf, reja, navbat, mashq). AI ishlatmaydi. Yo'qolsa: /pult
+- Uzoq xotira: "o'tgan hafta post haqida nima degandim?". Suhbatlar shu noutbukdagi "suhbat" papkasida, 180 kun turadi. O'chirish: "suhbat tarixini o'chir".
+- Zaxira: har kuni 20:00 dan keyin Telegramga zip boradi (o'zgarish bo'lsa). Kalitlar kirmaydi. Tiklash: o'sha faylni botga qayta yuboring.
+- Post muharriri: har postni ikkinchi AI tekshiradi, umumiy gap yoki takror bo'lsa qayta yozdiradi.
+- Haftalik reja: yakshanba 17:00 dan keyin yoki "haftalik post reja qil". Mavzuni tanlaysiz, har postni o'zingiz tasdiqlaysiz.
+- Kanal tahlili: "qaysi post ko'p ko'rildi?"
+- Tashabbus: soatiga bir tekshiradi (GitHub xatosi, ertangi post yo'qligi, muhim xat), kuniga ko'pi bilan 4 xabar. Xatlar uchun menyuda "Xatlarni so'ramasdan o'qisin" yoqilgan bo'lsin.
+- Yapon tili: har kuni 19:00 dan keyin takrorlash vaqti kelgan so'zlar.
+- Bularning har birini soat yonidagi robot belgisi, o'ng tugma menyusidan o'chirish mumkin.
+
+JONLI ROBOT (o'ynoqi)
+  Silash: ikki marta bosing yoki boshi ustida sichqonchani u yoq-bu yoqqa yurgizing. Ko'p silasangiz, boshi aylanadi.
+  Bir marta bosish: avvalgidek gaplashish. Yozib buyurish: robotga o'ng tugma > Yozib buyurish.
+  O'zi: raqsga tushadi, choy ichadi, kod yozadi, kitob o'qiydi, jonglyorlik qiladi, stiker chiqaradi. 4 daqiqa tegmasangiz, uxlaydi.
+  O'yin: "o'ynaymiz" deng yoki o'ng tugma > O'ynaymiz (yulduz tutish, tosh-qaychi-qog'oz).
+  Kamaytirish yoki o'chirish: o'ng tugma > O'ynoqiligi.
+
+OVOZI
+  O'ng tugma > Ovozi: 7 xil. "Inson" ovozi tekin va shu noutbukning o'zida ishlaydi (Gapiring by Gapi, gapi.uz, CC BY 4.0).  Ohangini vaziyatga qarab o'zi tanlaydi: iliq, xotirjam, do'stona, hikoyachi, yangilik. Balandroq/Pastroq bilan sozlanadi. Yoki "Jarvis ovozida gapir", "ovozing balandroq bo'lsin" deng.
+
+OVOZ STUDIYASI (o'z ovozimizni yaratish)
+  Robotga o'ng tugma > Ovozi > O'z ovozimizni yozish. Yoki "ovoz studiyasini och" deng.
+  Bo'shliq: yozish/to'xtatish. P: eshitish. Enter: saqlab, keyingi gap. Yozuvlar "ovoz-studiya" papkasida, faqat shu noutbukda.
+  O'z gaplaringizni qo'shish: src/gaplar.txt OXIRIGA yozing (o'rtasiga emas, raqamlar siljib ketadi).
+
+MAXFIY EKRAN KUZATUVI (Telegram botda)
+  Bu buyruqlar faqat sizga ishlaydi (bot begonaga javob bermaydi) va noutbuk ekranida hech qanday belgi chiqarmaydi.
+  /screen  - shu zahoti ekran rasmini yuboradi. Yonida holati: 🟢 faol (kimdir ishlayapti) yoki ⚪️ necha daqiqa tegilmagan.
+  /parol <parolingiz>  - maxfiy parol o'rnatadi (kamida 4 belgi). Parol xeshlanib saqlanadi, o'zi hech qayerda turmaydi. Yuborgan xabaringizni bot o'chiradi.
+  /live  - parol so'raydi; to'g'ri kiritsangiz, 3 daqiqa davomida ekran jonli (har 3 soniyada yangilanadi) ko'rinadi. "⏹ To'xtatish" tugmasi bor.
+  /video [soniya]  - ekranni qisqa MP4 video qilib yozib yuboradi (5-30 soniya, odatda 15). Jonli ko'rinishdagi "🎥 15s video" tugmasi ham shuni qiladi.
+  Parolni almashtirish: yana /parol <yangi parol>.
+
+TELEFON QO'NG'IROG'I (Telegram)
+  Zapas akkaunt orqali Zaryadboy bilan ovozda gaplashasiz. Noutbuk yoniq turishi kerak.
+  Ulash: robot menyusi -> Ulanishlar -> "Telefon qo'ng'irog'i (zapas akkaunt)". api_id, api_hash, kod va parolni faqat shu oynaga yozing.
+  Ishlatish: zapas akkauntga o'zingiz qo'ng'iroq qiling yoki botga /telefon yozing. U PIN so'raydi, to'g'ri bo'lsa tanib gaplashadi.
+  PIN 3 marta xato aytilsa, go'shakni qo'yadi va 10 daqiqa javob bermaydi. Begonalarning qo'ng'irog'iga javob bermaydi.
+  Telegram avtomatlashtirilgan akkauntni cheklashi yoki bloklashi mumkin, shuning uchun muhim akkauntni ulamang.
+
+BULUT TELEFONI (noutbuk o'chiq bo'lsa ham)
+  Yoqish: Bulut.bat ni bir marta qayta bosing. Botda yozish joyi yonida "Telefon" tugmasi chiqadi.
+  Ishlatish: "Telefon" -> "Qo'ng'iroq qilish", mikrofonga ruxsat bering va gapiring. Faqat bot egasining Telegram hisobi kira oladi.
+  Bulutda qila oladi: post, rasm, eslatma, reja, ob-havo, internet qidiruvi, taqvim, xatlar. Dastur, fayl va ekran uchun noutbuk yoniq bo'lishi kerak.
+  O'zi chaqirishi: eslatma yoki taqvimdagi dars vaqti kelsa, bot "Zaryadboy chaqiryapti" deb yozadi. "Ko'tarish" ni bossangiz, sababini ovozda aytadi.
+  Mikrofon Telegram ichida ochilmasa, sahifadagi "Brauzerda ochish" tugmasini bosing.
+
+KOTIB (odamlarga avto-javob)
+  Alohida bot. BotFather'da bot oching va Business Mode ni yoqing, tokenni faqat shu yerga yozing: robot menyusi -> Ulanishlar -> Kotib boti.
+  Keyin Telegram sozlamalarida Chat Automation bo'limiga kirib, shu botni akkauntingizga qo'shing. Ikkala akkauntga ham ulasa bo'ladi.
+  Boshqarish: Zaryadboy botida /kotib. Aqlli, Shablon yoki O'chiq. Aqlli rejimda xabar matni Google AI ga yuboriladi.
+  /bilsin va matn: kotib odamlarga aytishi mumkin bo'lgan ma'lumot. Sir yozmang.
+  O'zingiz biror suhbatga yozsangiz, kotib u yerda 2 soat jim turadi. Xotira, reja va xatlaringizni ko'rmaydi.
+
+O'ZINGIZ TUZATISH
+  Kodni o'zingiz yoki boshqa AI bilan tahrirlash: LOYIHA.md ni o'qing.
+- Robot hech qanday oylik obunaga bog'liq emas: Google Gemini bepul kaliti, Microsoft ovozi va Telegram bot bilan ishlaydi.
+- Javob bermasa: 1) internet, 2) Tuzatish.bat, 3) kalitni https://aistudio.google.com/apikey da yangilab, soat yonidagi menyudan "Gemini kalitini qo'yish".
+- Model eskirsa, robot yangisini o'zi topadi (haftada bir). Qo'lda: .env dagi JONLI va MODELLAR.
+- Xatolar: xato.log va tezlik.log. Zaxira uchun shu papkani nusxalab qo'ying, lekin .env ni hech kimga bermang.
+
+MAXFIYLIK
+- Uxlab turganda "Zaryadboy" so'zi shu noutbukda, internetsiz eshitiladi.
+- Yashil "tinglayapman" yonib turganda mikrofondagi HAMMA ovoz Google Gemini ga boradi.
+- "Doim tinglasin" yoqilsa, ovoz doim Google ga boradi va bepul limit tezroq tugaydi.
+- Ekran rasmi faqat ruxsat berganingizdan keyin, shu suhbat davomida Google ga yuboriladi.
+- Gemini bepul tarifida Google bu ma'lumotdan o'z mahsulotlarini yaxshilash uchun foydalanadi.
+- Telegramdan yuborgan ovoz va yozuvlaringiz Telegram va Google orqali o'tadi. Tasdiq tugmasi o'sha chatda chiqadi.
+- Fayl o'chirish, parol va to'lov yo'q. Fayl ko'chirish, kanalga chiqarish va sichqoncha-klaviatura faqat "Ha, bajar" tugmasi bilan.
+
+KANALGA CHIQARISH (ixtiyoriy)
+@BotFather dan alohida bot oching, kanalga admin qiling, tokenini .env dagi TELEGRAM_BOT_TOKEN ga yozing.

@@ -1,0 +1,11 @@
+// Yangiliklar: kalitsiz, ochiq manbalardan
+const {http}=require('./http');
+const strip=s=>s.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]+>/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+const get=async(u,j)=>{const r=await http(u,{signal:AbortSignal.timeout(9000),headers:{'user-agent':'Zaryadboy/1.0'}});if(!r.ok)throw Error(u+' '+r.status);return j?r.json():r.text()};
+const FEEDS=[['TechCrunch AI','https://techcrunch.com/category/artificial-intelligence/feed/'],['The Verge','https://www.theverge.com/rss/index.xml'],['GitHub Blog','https://github.blog/feed/']];
+function parseFeed(x,src,now=Date.now()){const out=[];for(const m of x.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)){const b=m[0],t=b.match(/<title[^>]*>([\s\S]*?)<\/title>/),l=b.match(/<link[^>]*href="([^"]+)"/)||b.match(/<link>([\s\S]*?)<\/link>/),d=b.match(/<(?:pubDate|published|updated)>([\s\S]*?)</),s=b.match(/<(?:description|summary)[^>]*>([\s\S]*?)<\/(?:description|summary)>/);if(!t||!l)continue;const at=d?Date.parse(d[1]):NaN;if(at&&now-at>3*864e5)continue;out.push({manba:src,sarlavha:strip(t[1]).slice(0,200),havola:strip(l[1]),sana:at?new Date(at).toISOString().slice(0,16):'',qisqa:s?strip(strip(s[1])).slice(0,320):''})}return out.slice(0,6)}
+async function hn(){const ids=(await get('https://hacker-news.firebaseio.com/v0/topstories.json',1)).slice(0,10);const it=await Promise.all(ids.map(i=>get(`https://hacker-news.firebaseio.com/v0/item/${i}.json`,1).catch(()=>null)));return it.filter(x=>x&&x.title).map(x=>({manba:'Hacker News',sarlavha:x.title,havola:x.url||`https://news.ycombinator.com/item?id=${x.id}`,sana:new Date(x.time*1e3).toISOString().slice(0,16),ball:x.score}))}
+let kesh=null,vaqt=0,yolda=null;
+function news(){if(kesh&&Date.now()-vaqt<20*60e3)return Promise.resolve(kesh);return yolda||(yolda=yig().then(a=>{kesh=a;vaqt=Date.now();return a}).finally(()=>yolda=null))}
+async function yig(){const r=await Promise.allSettled([hn(),...FEEDS.map(async([n,u])=>parseFeed(await get(u),n))]);const a=r.flatMap(x=>x.status==='fulfilled'?x.value:[]);if(!a.length)throw Error('Yangiliklar manbalariga ulana olmadim, internetni tekshiring');return a}
+module.exports={news,parseFeed};

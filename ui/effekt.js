@@ -1,0 +1,8 @@
+// Maxsus ovoz zanjiri: ohang, yorqinlik, qo'shaloq (robot) tus, xona aks-sadosi. Hammasi shu noutbukda, bepul
+(()=>{let P={ohang:0,qosh:0,xona:0,yorqin:0,past:80};const zan=new Set();
+function sozla(z){const c=z.ctx,t=c.currentTime;z.oh?.port.postMessage(z.surma?P.ohang:0);z.hp.frequency.setTargetAtTime(P.past,t,.02);z.yo.gain.setTargetAtTime(P.yorqin,t,.02);z.dg.gain.setTargetAtTime(P.qosh,t,.02);z.xg.gain.setTargetAtTime(P.xona,t,.02);z.out.gain.setTargetAtTime(1/(1+P.qosh*.45),t,.02)}
+async function ula(ctx,surma){const z={ctx,surma,kir:ctx.createGain(),hp:ctx.createBiquadFilter(),yo:ctx.createBiquadFilter(),d:ctx.createDelay(.1),dg:ctx.createGain(),x:ctx.createConvolver(),xg:ctx.createGain(),out:ctx.createGain(),q:ctx.createDynamicsCompressor()};
+ z.hp.type='highpass';z.yo.type='highshelf';z.yo.frequency.value=2600;z.d.delayTime.value=.011;z.q.threshold.value=-16;z.q.ratio.value=3;const n=Math.round(ctx.sampleRate*.32),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2);z.x.buffer=b;
+ let e=z.kir;if(surma)try{await ctx.audioWorklet.addModule('ohang.js');z.oh=new AudioWorkletNode(ctx,'ohang',{channelCount:1,channelCountMode:'explicit',outputChannelCount:[1]});z.kir.connect(z.oh);e=z.oh}catch(x){console.error('ohang',x)}
+ e.connect(z.hp).connect(z.yo);z.yo.connect(z.out);z.yo.connect(z.d).connect(z.dg).connect(z.out);z.yo.connect(z.x).connect(z.xg).connect(z.out);z.out.connect(z.q).connect(ctx.destination);zan.add(z);sozla(z);return z.kir}
+window.Effekt={ula,sozla(p){P={...P,...p};for(const z of zan)sozla(z)}}})();

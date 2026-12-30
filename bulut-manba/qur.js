@@ -1,0 +1,9 @@
+// Bulut kodini yig'adi: shu papkadagi fayllardan ../bulut/worker.js ni yasaydi. Ishlatish: node bulut-manba/qur.js
+// Keyin Bulut.bat ni bosing, shunda o'zgarish bulutga chiqadi
+const fs=require('fs'),path=require('path'),{execSync}=require('child_process'),A=path.join(__dirname,'..')+path.sep,Y=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n'),U=f=>fs.readFileSync(A+'ui/'+f,'utf8'),b=f=>'data:font/ttf;base64,'+fs.readFileSync(A+'ui/shrift/'+f).toString('base64'),jo=(h,a,b)=>h.split(a).join(b),xavf=s=>s.replace(/<\/script/gi,'<\\/script');
+const js=U('robot.js')+`\nconst F=${JSON.stringify({b:b('Poppins-Bold.ttf'),m:b('Poppins-Medium.ttf'),k:b('Mono.ttf')})};\n`+U('shablon.js');
+fs.writeFileSync(path.join(__dirname,'shablon.gen.js'),`const J=${JSON.stringify(xavf(js))};\nexport const HTML=(d,h)=>'<!doctype html><meta charset=utf-8><body><script>'+J+'<\/script><script>chiz('+JSON.stringify(d).replace(/</g,'\\\\u003c')+','+h+').then(()=>{const e=document.createElement("i");e.id="tayyor";e.style.cssText="position:absolute;left:0;top:0;width:1px;height:1px";document.body.append(e)})<\/script>';`);
+fs.writeFileSync(path.join(__dirname,'tel.gen.js'),'export const SAHIFA='+JSON.stringify(jo(jo(Y('tel-sahifa.html'),'/*ROBOT*/',xavf(U('robot.js'))),'/*KOD*/',Y('tel-sahifa.js')))+';\nexport const WJS='+JSON.stringify(Y('tel-w.js'))+';');
+const w=A+'bulut'+path.sep+'worker.js';if(fs.existsSync(w))fs.copyFileSync(w,path.join(__dirname,'worker.eski.txt'));
+execSync('npx --yes esbuild@0.28.2 ishchi.js --bundle --format=esm --external:cloudflare:workers --target=es2022 --charset=utf8 --outfile=../bulut/worker.js --log-level=warning --allow-overwrite',{cwd:__dirname,stdio:'inherit'});
+console.log('Tayyor: bulut/worker.js yangilandi. Endi Bulut.bat ni bosing. Xato chiqsa, bulut-manba/worker.eski.txt ni bulut/worker.js nomi bilan qaytaring.');
