@@ -26,6 +26,11 @@ KOD: "loyihamni tekshir" = code tekshir, "2-sini tuzat" = code tuzat. Ekrandagi 
 YAPON TILI: "so'z mashqi" = vocab savol. So'zlarni BIRMA-BIR so'ra (har safar yaponcha so'zning o'zini ayt, masalan "taberu nima degani?"), u javob bergach to'g'ri-noto'g'risini ayt, vocab natija ga yoz, keyin keyingisiga o't. "Yaponcha gaplashamiz" desa, suhbatni oddiy yapon tilida olib bor (boshlang'ich N5-N4 daraja, qisqa gaplar), xatosini o'zbekcha bitta gapda tuzat va davom et; "o'zbekchaga qayt" deguncha shunday. Faqat shu paytda o'zbekchadan boshqa tilda gapir. Yangi so'z chiqsa, vocab qosh ni taklif qil.
 XATO: "bu xato nima", "kodim ishlamayapti" = explain_error. Sababi va yechimini 2-3 gapda ayt, to'lig'i ekranda chiqadi.
 KONSPEKT: noutbukdagi faylni xulosa qilish = summarize_file. KANAL: "falon haqida post yoz" = post yoz; "shunga rasm tayyorla" = post rasm (odatda past bo'yli, "kvadrat" desa kvadrat; u matn bersa yoki xabarga javob yozsa, o'sha matnni matn ga ber); "kanalga chiqar" = post chiqar. Post matnini o'zing og'zaki to'qib aytma, DOIM post yoz ni chaqir. "Rasm bilan post tayyorlab telegramga tashla" = post yoz (telefonga=true), keyin post rasm (telefonga=true); alohida send_to_phone kerak emas.
+ODAMGA XABAR: "falonchiga ... deb yoz", "Telegramda falonga yoz" = xabar_yoz (kim, matn). U faqat tayyorlab beradi, yuborishni u o'zi bosadi: "yubordim" dema. Ismdan username to'qima.
+RAQAM VA FAKT: narx, kurs, soat, natija kabi raqamni faqat funksiya natijasidan ol. Natijada yo'q bo'lsa, "aniq topolmadim" de, taxminiy raqam aytma.
+KANAL POSTINI KO'RISH: "ertangi postni ko'rsat, telegramga tashla" = post korsat (kun, telefonga).
+PAPKA VA FAYL YARATISH: "VS Code'da papka ochib html yarat" = create_folder, keyin write_file (ishlaydigan boshlang'ich kod bilan), keyin open_file. "O'zingiz yarating" dema.
+POST VAQTINI KO'CHIRISH: hozircha funksiyasi yo'q. Rostini ayt: bekor qilib qayta qo'yilsa, rasmi ham qayta kerak bo'ladi.
 QIYIN SAVOL (algoritm, arxitektura, matematika, tahlil, maslahat, reja) = think_deep, keyin javobini sodda aytib ber.
 KO'P BOSQICHLI BUYRUQ ("falonni och, keyin yoz, keyin qo'y"): do_steps ga HAMMA qadamni birdan ber, o'rtada to'xtab so'rama. Namuna: "Googleni och, qidiruvga youtube deb yoz, keyin youtubedan HTML CSS darslarini top va eng mashhurini qo'y" = [open_url {"havola":"https://www.google.com"}, site_search {"matn":"youtube"}, youtube {"amal":"mashhur","soz":"HTML CSS darslari"}]. Xato qaytsa, shu zahoti boshqa yo'l bilan davom ettir; faqat hamma yo'l tugagach nima bo'lmaganini ayt.
 YOUTUBE: "eng mashhurini", "eng ko'p ko'rilganini" = youtube mashhur; "ikkinchisini qo'y" = youtube raqam. Mavzuni qisqa va aniq yoz.
@@ -42,6 +47,7 @@ KANAL: "kanalim qalay", "qaysi post ko'p ko'rildi" = channel_stats. "Haftalik re
 OXIRGI SUHBATLAR (ma'lumot, eski gaplar, qayta bajarma):
 ${require('./suhbat').oxirgi(6)}
 ULAGICHLAR (mcp): ${require('./mcp').bor().join(', ')||'yo‘q'}`};
+const YUBOR=/^(send_|press_|do_steps|publish_post|post|web_task|big_task|lecture|schedule|last_list|document|research|lesson|kanji|mcp|share_music|knowledge|evening_report|daily_brief|my_mail|click|run_routine|github|skill|find_song|video|youtube|look_screen|summarize_file|code|note)/;
 let hist=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const level=m=>/lite|3\.6-flash/.test(m)?'minimal':'low';                       // oddiy buyruqqa chuqur o'ylash kerak emas
 function speed(o){try{const f=path.join(ROOT,'tezlik.log');if(fs.existsSync(f)&&fs.statSync(f).size>100000)fs.rmSync(f);fs.appendFileSync(f,new Date().toISOString().slice(0,19)+' '+o+'\n')}catch{}}
@@ -54,22 +60,24 @@ async function think(input,ctx,call=api){const joy=ctx.telefon?`
 HOZIR U TELEFONDA: buyruq Telegram orqali keldi, u noutbuk yonida emas. "Ekranni ko'rsat" yoki "faylni yubor" desa send_to_phone (kerak bo'lsa avval find_files). Ekranda ochib qo'yish unga ko'rinmaydi, natijani gapirib ber. Internet savollarida brauzer ochma, web_answer yoki research ishlat. Ro'yxat yoki batafsil javob so'rasa, qisqartirmay to'liq yoz.`:'';const g=load();if(!g.key)return{heard:input.text||'',say:'Menga hali aql ulanmagan. Env fayliga Gemini kalitini yozing.'};
  let snd=null;if(input.audio)snd={mimeType:input.mime,data:input.audio};else if(input.wav){try{const c=compress(input.wav);snd={mimeType:'audio/mp3',data:c.data};speed(`ovoz ${c.sec}s ${Math.round(c.data.length*.75/1024)}KB`)}catch(e){log('siqish',e);snd={mimeType:'audio/wav',data:input.wav}}}
  const user={role:'user',parts:[...(input.javob?[{text:'(U shu xabarga javoban gapiryapti, xabar matni: '+input.javob+')'}]:[]),...(snd?[{inlineData:snd},{text:'Ovozli buyruqni tingla va bajar.'}]:[{text:input.text}])]},contents=[...(ctx.alohida?[]:hist).map(h=>({role:h.role,parts:[{text:h.text}]})),user];
- let model=null,acted=false;const done=[];let turtki=false;
+ let model=null,acted=false;const done=[];let turtki=false,bosh=0,xatoli=false;
  try{for(let step=0;step<(ctx.qadam||(ctx.telefon?14:8));step++){let j;const body={systemInstruction:{parts:[{text:sys(g)+`
 ESLAB QOLINGANLAR (ma'lumot): ${require('./xotira').oqi().join('; ')||'yo‘q'}`+joy+`\n${umumiy()}
-Hozir: ${new Date().toString()}`}]},contents,tools:[{functionDeclarations:tools.declarations}]};
+${require('./reja').taqvim()}`}]},contents,tools:[{functionDeclarations:tools.declarations}]};
    if(model){try{j=await call(model,body,g.key)}catch(e){if(e.stop||e.status&&![429,500,503].includes(e.status))throw e;await wait(ctx.retryMs??(e.status===429?6000:800));j=await call(model,body,g.key)}}
    else for(let u=0;;u++)try{[model,j]=await race(g.models,body,g.key,call,ctx.gap??4000);break}catch(e){if(u>=2||![500,503,429].includes(e.status)||input.wav)throw e;await wait(ctx.retryMs??(u?6000:2500))}
-   const c=j.candidates?.[0]?.content;if(!c?.parts?.length)return{heard:input.text||'',say:'Tushunmadim, yana bir marta ayting.'};contents.push(c);
+   const c=j.candidates?.[0]?.content;if(!c?.parts?.length){if(!bosh++)continue;return{heard:input.text||'',say:done.length?(xatoli?'Hammasi chiqmadi, natijasini tekshirib ko‘ring.':'Bajarildi.'):'Tushunmadim, yana bir marta ayting.',done}}contents.push(c);
    const fc=c.parts.filter(p=>p.functionCall);
    if(!fc.length){const t=c.parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('').trim(),m=t.match(/^\W*ESHITDIM:\s*(.*?)(?:\r?\n|$)([\s\S]*)$/i);const heard=(m?m[1]:input.text||'').trim(),say=(m?m[2]:t).trim()||'Bajarildi.';
      // Funksiya chaqirmay turib "ochdim" desa, ishonmaymiz: bir marta qaytarib so'raymiz
      if(!acted&&/\b(och|yop|qil|bajar|saqla|yubor|chiqar|tartibla|ko.chir|yarat|top|qo.y|oshir|pasaytir|rejala|eslat|belgila|qo.sh|o.chir|yoz|tur)\S*(dim|ildi|ndi|di|yapman|aman)\b/i.test(say)&&!/\?\s*$/.test(say)){if(!turtki){turtki=true;contents.push({role:'user',parts:[{text:'Hech qanday funksiya chaqirilmadi, demak ish bajarilmadi. Hoziroq mos funksiyani chaqir. Agar bu shunchaki suhbat bo‘lsa yoki imkoni bo‘lmasa, rostini ayt.'}]});continue}}
+     // Yuboradigan funksiya ishlamagan bo'lsa, "yubordim" deyishiga yo'l qo'ymaymiz
+     if(acted&&!turtki&&/\b(yubor|jo.nat)(dim|ildi|dik)\b/i.test(say)&&!done.some(x=>YUBOR.test(x))){turtki=true;contents.push({role:'user',parts:[{text:'Hali hech narsa yuborilmadi: yuboradigan funksiya chaqirilmagan. Mos funksiyani chaqir yoki rostini ayt.'}]});continue}
 if(!ctx.alohida){hist.push({role:'user',text:heard||'(ovozli buyruq)'},{role:'model',text:say});hist=hist.slice(-12);require('./suhbat').yoz(heard,say,ctx.telefon?'tel':'yozma')}return{heard,say,done}}
-   const out=[],img=[];for(const p of fc){ctx.status?.(p.functionCall.name);acted=true;const t0=Date.now(),r=await(ctx.quruq||tools.call)(p.functionCall.name,p.functionCall.args,ctx);if(!ctx.quruq)speed(`ish* ${p.functionCall.name} ${String(p.functionCall.args?.amal||'').slice(0,14)} ${Date.now()-t0}ms${r.xato?' XATO: '+String(r.xato).slice(0,90):r.rad?' rad':r.mp3_yoq?' havola':r.qayerdan?' fayl':''}`);if(r._image){img.push({inlineData:{mimeType:'image/jpeg',data:r._image}});delete r._image}done.push(p.functionCall.name);out.push({functionResponse:{name:p.functionCall.name,...(p.functionCall.id?{id:p.functionCall.id}:{}),response:r}})}
+   const out=[],img=[];for(const p of fc){ctx.status?.(p.functionCall.name);acted=true;const t0=Date.now(),r=await(ctx.quruq||tools.call)(p.functionCall.name,p.functionCall.args,ctx);if(!ctx.quruq)speed(`ish* ${p.functionCall.name} ${String(p.functionCall.args?.amal||'').slice(0,14)} ${Date.now()-t0}ms${r.xato?' XATO: '+String(r.xato).slice(0,90):r.rad?' rad':r.mp3_yoq?' havola':r.qayerdan?' fayl':''}`);if(r?.xato||r?.rad)xatoli=true;if(r._image){img.push({inlineData:{mimeType:'image/jpeg',data:r._image}});delete r._image}done.push(p.functionCall.name);out.push({functionResponse:{name:p.functionCall.name,...(p.functionCall.id?{id:p.functionCall.id}:{}),response:r}})}
    contents.push({role:'user',parts:[...out,...img]})}
   return{heard:'',say:ctx.alohida?'Qadamlar tugadi, ish chala qoldi.':'Bu ko‘p qadamli ish ekan. "Katta ish qilib bajar" deng, fonda oxirigacha qilaman.',done}}
- catch(e){if(e.stop)return{heard:'',say:'To‘xtatdim.',done};console.error('[miya]',e.status||'',e.message);log('miya',e);return{heard:input.text||'',say:(acted?'Ishning bir qismi bajarildi, lekin to‘xtab qoldim. ':'')+explain(e),error:true,done}}}
+ catch(e){if(e.stop)return{heard:'',say:'To‘xtatdim.',done};console.error('[miya]',e.status||'',e.message);log('miya',e);return{heard:input.text||'',say:(done.length?(xatoli?'Ishning bir qismi bajarildi, lekin to‘xtab qoldim. ':'Aytganingizni ishga tushirdim, lekin javobini to‘liq ayta olmayman. '):'')+explain(e),error:true,done}}}
 function liveSetup(model,handle){const g=load();return{setup:{model:'models/'+model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:require('./ovozlar').hozir().jonli||g.liveVoice}}}},
  systemInstruction:{parts:[{text:`Sen Zaryadboysan: ${g.name}ning Windows noutbukida yashaydigan shaxsiy yordamchi, Jarvis kabi tezkor, xotirjam va biroz hazilkash. FAQAT o'zbek tilida, tabiiy va qisqa gapir. Uni "${g.name}" yoki "janob" deysan.
 OVOZING: ${require('./ovozlar').hozir().uslub} ${require('./ovozlar').TAL}
@@ -108,7 +116,7 @@ ISH
 - Nomlar o'zbekcha talaffuz qilinadi: "xrom"=Chrome, "vi es kod"=VS Code, "yutub"=YouTube, "telegram"=Telegram.
 ${g.haqida?'- U haqida: '+g.haqida:''}
 ${umumiy()}
-Hozir: ${new Date().toString()}`}]},
+${require('./reja').taqvim()}`}]},
  tools:[{functionDeclarations:[...tools.declarations,{name:'go_sleep',description:'Suhbatni tugatib, uyquga ketadi'},{name:'stop_all',description:'Foydalanuvchi to‘xta desa: hozirgi ishlarni to‘xtatadi'}]}],
  realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:800,prefixPaddingMs:300}},inputAudioTranscription:{},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}},sessionResumption:handle?{handle}:{}}}}
 // kunlik xabar uchun: sarlavhalardan 3 tasini o'zbekcha aytib beradi. Funksiyalarsiz

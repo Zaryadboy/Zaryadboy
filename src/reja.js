@@ -2,6 +2,9 @@
 const fs=require('fs'),path=require('path'),{ROOT}=require('./config');
 const rd=(f,d)=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,f),'utf8'))}catch{return d}},wr=(f,v)=>fs.writeFileSync(path.join(ROOT,f),JSON.stringify(v,null,1));
 const kun=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,soat=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+// modelga sanani o'zi hisoblatmaymiz: yil va hafta kunida adashadi
+const HK=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'];
+const taqvim=(n=new Date())=>{const f=i=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);return HK[d.getDay()]+' = '+kun(d)};return`BUGUN: ${f(0)}, soat ${soat(n)}. KECHA: ${f(-1)}. ERTAGA: ${f(1)}. KEYINGI KUNLAR: ${[2,3,4,5,6,7].map(f).join(', ')}. Sanani faqat shundan ol, o'zing hisoblama`};
 const all=()=>{const a=rd('reja.json',[]);return Array.isArray(a)?a:[]};
 function qosh(matn,k,s,eslatma,tel){matn=String(matn||'').trim().slice(0,300);if(!matn)return{xato:'matn bo‘sh'};k=k||kun();if(!/^\d{4}-\d\d-\d\d$/.test(k)||isNaN(new Date(k+'T00:00')))return{xato:'kun YYYY-MM-DD bo‘lsin'};if(s&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(s))return{xato:'soat HH:MM bo‘lsin'};const a=all().filter(x=>!(x.kun<kun(new Date(Date.now()-14*864e5))));a.push({matn,kun:k,soat:s||null,...(eslatma?{eslatma:true}:{}),...(tel?{tel:true}:{})});wr('reja.json',a.slice(-300));return{qoshildi:matn,kun:k,soat:s||null}}
 const royxat=k=>all().filter(x=>x.kun===(k||kun())&&(!x.eslatma||x.tel)).sort((a,b)=>(a.soat||'99').localeCompare(b.soat||'99')).map(x=>({matn:(x.tel?'📞 Telefon qilaman: ':'')+x.matn,soat:x.soat,bajarildi:!!(x.ok||x.tel&&x.aytildi)}));
@@ -20,4 +23,4 @@ function ol(n){const b=buyruqlar(),k=Object.keys(b).find(x=>tek(x)===tek(n))||Ob
 function ochir(n){const b=buyruqlar(),r=ol(n);if(!r)return{xato:'Bunday buyruq yo‘q'};delete b[r.nom];wr('buyruqlar.json',b);return{ochirildi:r.nom}}
 // bulut uchun: noutbuk o'chiq paytda eslatiladigan vaqtli rejalar
 const keyingi=()=>all().filter(x=>x.soat&&!x.ok&&!x.aytildi).map(x=>({t:new Date(x.kun+'T'+x.soat).getTime(),matn:x.matn})).filter(x=>x.t>Date.now()&&x.t<Date.now()+14*864e5).slice(0,200);
-module.exports={telqil,telbekor,postOldi,postOldiQoy,keyingi,kun,qosh,royxat,belgila,vaqti,eslat,buyruqlar,saqla,ol,ochir};
+module.exports={taqvim,telqil,telbekor,postOldi,postOldiQoy,keyingi,kun,qosh,royxat,belgila,vaqti,eslat,buyruqlar,saqla,ol,ochir};
