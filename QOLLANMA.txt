@@ -1,0 +1,69 @@
+ZARYADBOY: NIMA BUZILSA, NIMA QILAMAN?
+
+AVVAL SHU UCHTASINI QILING (ko'p muammo shu bilan tuzaladi)
+1. Internet bormi, VPN yoqilgan-o'chirilganini tekshiring.
+2. "O'zingni tekshir" deng yoki botga /salomatlik yozing. Qizil belgi qaysi kalit buzilganini va qayerdan olishni aytadi.
+3. Zaryadboy papkasidagi Tuzatish.bat ni ikki marta bosing. Robot yopilib, qayta ochiladi. Hech narsa o'chmaydi.
+
+MUAMMO VA YECHIM
+
+ROBOT EKRANDA YO'Q
+- Zaryadboy.vbs ni ikki marta bosing. Chiqmasa, Tuzatish.bat.
+- Soat yonidagi belgi bor, robot yo'q: o'ng tugma > "Robotni ko'rsat (joyiga qaytar)".
+
+ISMINI AYTSAM ESHITMAYDI
+- Ctrl+Alt+Z bosib ko'ring. Uyg'onsa, mikrofon ishlayapti, ism tanish sust: o'ng tugma > "Ovozimga o'rgat".
+- Uyg'onsa-yu gapingizni eshitmasa: Windows sozlamalarida mikrofonga ruxsat va to'g'ri mikrofon tanlanganini tekshiring.
+
+"LIMIT TUGADI" DEYDI
+- Bu bepul Gemini limiti. Bir-ikki daqiqa kuting. Kun bo'yi shunday desa, limit ertasiga yangilanadi.
+- "Doim tinglasin" yoqilgan bo'lsa, o'chiring: limitni tez yeydi.
+
+GEMINI KALITI ISHLAMAYAPTI
+- aistudio.google.com/apikey dan bepul yangi kalit oling.
+- Soat yonidagi belgi > "Gemini kalitini qo'yish". Keyin Bulut.bat ni ham bosing, bulutga ham yangi kalit kerak.
+
+TELEGRAM BOT JIM
+- Noutbuk yoniq va robot ochiqmi? /salomatlik yozing.
+- Baribir jim bo'lsa: @BotFather > /mybots > shu bot > API Token. Tokenni .env dagi TELEGRAM_BOT_TOKEN ga qo'ying, keyin Tuzatish.bat, keyin Bulut.bat.
+
+NOUTBUK O'CHIQDA BOT JAVOB BERMAYAPTI
+- Bulut.bat ni bosing, brauzerda "Allow" ni bosing.
+
+POST VAQTIDA CHIQMADI
+- "Navbatda qaysi postlar bor" deb so'rang.
+- Bot kanalda admin ekanini tekshiring (post chiqarish ruxsati bilan).
+
+SPOTIFY ISHLAMAYAPTI
+- Spotify ochiqmi va Premium faolmi? O'ng tugma > Ulanishlar > Spotify'ni qayta ulash. Bu ruxsat har 6 oyda yangilanadi.
+
+GITHUB ISHLAMAYAPTI
+- Kalit muddati tugagan. github.com > Settings > Developer settings > Fine-grained tokens dan yangisini oling (faqat Read-only), keyin o'ng tugma > Ulanishlar > GitHub.
+
+TELEFON QILMAYAPTI
+- Noutbuk yoniq bo'lishi kerak. O'ng tugma > Ulanishlar > Telefon qo'ng'irog'i dan qayta kiring.
+- Telegram zapas akkauntni cheklagan bo'lishi mumkin. Bir kun kuting.
+
+OVOZI ALMASHIB QOLDI YOKI CHIQMAYAPTI
+- O'ng tugma > Ovozi dan qayta tanlang. "Inson" ovozi birinchi marta internetdan yuklanadi, biroz kuting.
+
+NOUTBUK SEKINLASHDI
+- Chrome'dagi ortiqcha tablarni yoping. Robotga o'ng tugma > O'ynoqiligi dan harakatini kamaytiring.
+
+BITTA IMKONIYAT ISHLAMAYDI, QOLGANI JOYIDA
+- U ishlatadigan sayt o'zgargan bo'lishi mumkin. Xatosi xato.log faylida yoziladi.
+
+HAMMASI BUZILDI YOKI WINDOWS QAYTA O'RNATILDI
+1. Fleshkani tiqing, undagi Qaytarish.bat ni bosing.
+2. Telefon va Spotify'ga qayta kiring: ularning kirishi eski Windowsga bog'langan.
+3. Bulut.bat ni bosing.
+
+HAR OY BIR MARTA
+- Fleshkani tiqib, Fleshkaga.bat ni bosing. Fleshkada kalitlaringiz bor: birovga bermang.
+- "O'zingni tekshir" deng.
+
+BOSHQA AI BILAN TUZATISH (bepul)
+Istalgan bepul AI suhbatga LOYIHA.md va xato bergan faylni tashlang, xato matnini yozing:
+"Bu mening Electron loyiham. Mana xato. Faqat kerakli joyini o'zgartir, qolganiga tegma."
+- Avval eski faylning nusxasini oling. Yangisi buzsa, eskisini qaytaring.
+- .env, telegram.json, qongiroq.json, spotify-token.json fayllarini HECH QAYSI AI ga yoki odamga bermang.

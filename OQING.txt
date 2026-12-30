@@ -1,4 +1,5 @@
 ZARYADBOY - noutbukdagi yordamchi
+Biror narsa ishlamasa: QOLLANMA.txt ni oching yoki robotdan "nega ishlamayapsan" deb so'rang.
 
 ISHGA TUSHIRISH
 1. Ornatish.bat ni ikki marta bosing (Node.js kerak: https://nodejs.org).
