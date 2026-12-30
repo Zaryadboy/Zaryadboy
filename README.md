@@ -56,3 +56,7 @@ See [LOYIHA.md](LOYIHA.md) (Uzbek) for what each file does. User guide: [OQING.t
 - MP3 encoder: lamejs, see `ovoz-kod/LICENSE-lamejs`.
 - PDF reading: pdf.js, see `src/vendor/pdf/LICENSE`.
 - Telegram calls use Telethon and py-tgcalls under their own licenses.
+
+## License
+
+[MIT](LICENSE). The third-party components listed above keep their own licenses.
