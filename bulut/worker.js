@@ -182,6 +182,7 @@ var Kotib = class extends DurableObject {
 🤖 avto-javob`;
   async fetch(q) {
     const p = new URL(q.url).pathname, d = await q.json();
+    if (p === "/odam") return J2(await this.odam(d));
     if (p === "/buyruq") {
       await this.buyruq(d);
       return J2({ ok: 1 });
@@ -222,6 +223,7 @@ O‘zgartirish: /kotib`);
     }
     const ch = m.chat?.id, k = c.uid + ":" + ch, I = (w) => this.iz(c.uid, w), oz = this.bizniki(ch);
     if (m.chat?.type !== "private") return;
+    if (c.on && !oz) await this.eslab(c.uid, id, m);
     if (!c.on || !c.javob) return I(c.on ? "javob berish ruxsati yo‘q" : "ulanish o‘chirilgan");
     if (m.from?.id === c.uid) {
       if (!m.sender_business_bot) {
@@ -245,6 +247,37 @@ O‘zgartirish: /kotib`);
     await this.s.put("p:" + k, p);
     await this.uygot();
   }
+  // yozishgan odamlar: ism, username va vaqt. Matn saqlanmaydi. Egasi noutbukdan "falonchiga yoz" desa, shu ro'yxatdan topiladi
+  async eslab(uid, id, m) {
+    const h = m.chat;
+    if (m.sender_business_bot || [777e3, 42777, 333e3].includes(h.id) || m.from?.is_bot || /bot$/i.test(h.username || "")) return;
+    const k = "o:" + uid + ":" + h.id, e = await this.get(k, {});
+    await this.s.put(k, { nom: [h.first_name, h.last_name].filter(Boolean).join(" ").slice(0, 80) || "Nomsiz", user: h.username || "", id, t: Date.now(), kirdi: m.from?.id === h.id ? m.date * 1e3 : e.kirdi || 0 });
+  }
+  async odam(d) {
+    if (d.amal === "royxat") {
+      const o = [];
+      for (const [k, v] of await this.s.list({ prefix: "o:" })) {
+        const [, uid, ch] = k.split(":");
+        o.push({ uid: +uid, ch: +ch, nom: v.nom, user: v.user, t: v.t, kirdi: v.kirdi, zapas: +uid !== +this.env.EGA });
+      }
+      return { odamlar: o.sort((a, b) => b.t - a.t).slice(0, 1e3) };
+    }
+    if (d.amal === "yubor") {
+      const k = d.uid + ":" + d.ch, v = await this.get("o:" + k, null), m = String(d.matn || "").trim().slice(0, 4e3);
+      if (!v || !m || !this.bizniki(+d.uid)) return { xato: "topilmadi" };
+      try {
+        await this.yubor({ id: v.id, ch: +d.ch }, m);
+      } catch (e) {
+        return { xato: String(e.message).slice(0, 150) };
+      }
+      await this.s.put("jim:" + k, Date.now() + 2 * SOAT);
+      await this.s.delete("p:" + k);
+      await this.s.put("o:" + k, { ...v, t: Date.now() });
+      return { yuborildi: true };
+    }
+    return { xato: "noma‘lum" };
+  }
   async uygot() {
     let t = Infinity;
     for (const p of (await this.s.list({ prefix: "p:" })).values()) t = Math.min(t, p.t);
@@ -261,6 +294,7 @@ O‘zgartirish: /kotib`);
         await this.s.put("toza", now);
         for (const [k, v] of await this.s.list({ prefix: "s:" })) if (now - v.v > 3 * KUN) await this.s.delete(k);
         for (const [k, v] of await this.s.list({ prefix: "jim:" })) if (v < now) await this.s.delete(k);
+        for (const [k, v] of await this.s.list({ prefix: "o:" })) if (now - v.t > 180 * KUN) await this.s.delete(k);
       }
     } finally {
       await this.uygot();
@@ -773,6 +807,10 @@ var ishchi_default = { async fetch(q, env2) {
     if (!env2.KTOKEN || !bir(q.headers.get("x-telegram-bot-api-secret-token"), env2.KSIR)) return new Response("yo‘q", { status: 403 });
     return kotib(env2).fetch("https://k/yangi", { method: "POST", body: await q.text() });
   }
+  if (u.pathname === "/odamlar" && q.method === "POST") {
+    if (!bir(q.headers.get("authorization"), "Bearer " + env2.KALIT)) return new Response("yo‘q", { status: 403 });
+    return kotib(env2).fetch("https://k/odam", { method: "POST", body: await q.text() });
+  }
   if (u.pathname === "/ulan" && q.headers.get("upgrade") === "websocket") return men(env2).fetch(q);
   if (u.pathname === "/sinov" && q.method === "POST") {
     if (!bir(q.headers.get("authorization"), "Bearer " + env2.KALIT)) return new Response("yo‘q", { status: 403 });
@@ -938,7 +976,7 @@ var Bot = class extends DurableObject2 {
       } catch {
       }
       w.serializeAttachment({ ok: true });
-      w.send('{"salom":1,"v":3}');
+      w.send('{"salom":1,"v":4}');
       await this.uygot();
       await this.postlarga(await this.get("postlar", []));
       await this.ulandi(w);
@@ -954,6 +992,14 @@ var Bot = class extends DurableObject2 {
       if (!l.some((x) => x.id === d.pq.id)) await this.postlarga([...l, { id: String(d.pq.id), matn: String(d.pq.matn).slice(0, 4096), t: +d.pq.t, ...d.pq.file ? { file: String(d.pq.file) } : {} }]);
       await this.uygot();
       w.send(JSON.stringify({ pok: d.pq.id }));
+    }
+    if (d.pk?.id && +d.pk.t > Date.now()) {
+      const l = await this.get("postlar", []), bor = l.some((x) => x.id === d.pk.id);
+      if (bor) {
+        await this.postlarga(l.map((x) => x.id === d.pk.id ? { ...x, t: +d.pk.t } : x));
+        await this.uygot();
+      }
+      w.send(JSON.stringify({ pok: d.pk.id, topildi: bor }));
     }
     if (d.pb) {
       await this.postlarga((await this.get("postlar", [])).filter((x) => x.id !== d.pb));

@@ -72,3 +72,7 @@ Kalit almashsa va u bulutda ham ishlatilsa (Gemini, Telegram, Kotib), oxirida `B
 - `src/ruxsat.js`: tasdiqsiz bajariladigan mahalliy ishlar ro'yxati. Menyudan o'chirsa bo'ladi.
 - `src/tools.js` ichida `do_steps` (bir gapdagi bir necha qadam), `korsat` (faylni oldinga chiqarish), `UZUN` (har ishning vaqt chegarasi).
 - `ovoz-kod/ishchi.mjs` ichida `Zich`: gaplar orasidagi ortiqcha jimlikni kesadi. Pauza uzunligi shu yerda (`ich`, `oxir`, 1 birlik = 10 ms).
+
+### Telegram odamlari
+- `src/kontakt.js`: kontaktlar.json (vcf, ulashilgan kontakt, saqlangan nomlar), ism bo'yicha qidiruv. `src/odam.js`: bulutdagi yozganlar ro'yxati (`POST /odamlar`, KALIT bilan). `src/xabar.js`: Telegram ilovasi orqali yuborib, ketganini tekshirish.
+- Bulutda `bulut-manba/kotib.js` dagi `eslab` va `odam`. Yuborish har doim tasdiq bilan.

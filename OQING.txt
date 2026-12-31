@@ -23,6 +23,8 @@ TELEGRAMDAN BOSHQARISH
 ODAMLARGA XABAR (Telegram)
 - Bir marta: telefonda Kontaktlar > Eksport (ulashish) qilib, .vcf faylni Zaryadboy botiga yuboring. Yoki Telegramda bitta kontaktni botga ulashing.
 - "Onamga kech boraman deb yoz", "Aziz akaga ertaga kelaman deb yubor". Ism va matnni ko'rsatib, bir marta so'raydi, keyin yuboradi.
+- Kontaktda yo'q odamlar va mijozlar: akkauntingizga yozgan (yoki o'zingiz yozgan) odamning ismi, username'i va vaqtini bulutdagi Kotib eslab qoladi, xabar matnini emas. "Kim yozdi?", "Oxirgi yozgan odamga ... deb yoz", "Shu odamni Mijoz Jasur deb saqla".
+- Username'i ham, raqami ham yo'q odamga faqat u oxirgi 24 soatda yozgan bo'lsa yubora oladi (Telegram qoidasi).
 - Raqamsiz odam: "Azizning username'i @... deb saqla". Yangi kontakt qo'shilsa, faylni qayta yuboring.
 - Noutbukda Telegram ochiq akkauntingizdan ketadi. Noutbuk yoniq va qulflanmagan bo'lsin. Raqamlar noutbukda qoladi, AI ga berilmaydi.
 
@@ -97,7 +99,7 @@ KATTA ISHLAR (yangi)
 - MCP ulagichlar: o'ng tugma - Ulanishlar - MCP ulagichlar. GitHub'dagi tayyor MCP serverlarni mcp.json ga yozasiz. Bular begona dasturlar: faqat ishonchlisini qo'shing.
 
 POSTNI VAQTGA QO'YISH
-- "Shu postni ertaga 10:00 da kanalga chiqar", "navbatda qaysi postlar bor", "2-sini bekor qil". Navbat bulut va noutbukda bitta.
+- "Shu postni ertaga 10:00 da kanalga chiqar", "navbatda qaysi postlar bor", "2-sini bekor qil", "postni 20:00 ga ko'chir". Navbat bulut va noutbukda bitta.
 - Tayyor post: botga rasmni yuboring, tagiga matnini yozing. Qachon chiqarishni tugma bilan so'raydi.
 
 PULT, XOTIRA, ZAXIRA, HAFTALIK REJA
