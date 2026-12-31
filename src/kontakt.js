@@ -18,5 +18,5 @@ function qosh(yangi){const l=rd(F,[]);let n=0;for(const x of yangi){const nom=St
 const qp=s=>Buffer.from(s.replace(/=\r?\n/g,'').replace(/=([0-9A-F]{2})/gi,(_,h)=>String.fromCharCode(parseInt(h,16))),'latin1').toString('utf8');
 function vcf(b){let t=Buffer.isBuffer(b)?b.toString('utf8'):String(b);t=t.replace(/=\r?\n(?==|[0-9A-Za-z;])/g,'').replace(/\r?\n[ \t]/g,'');const o=[];for(const k of t.split(/BEGIN:VCARD/i).slice(1)){let nom='',n='',tel=[];for(const q of k.split(/\r?\n/)){const i=q.indexOf(':');if(i<0)continue;const bosh=q.slice(0,i).toUpperCase(),kal=bosh.replace(/^ITEM\d+\./,'').split(';')[0];let v=q.slice(i+1).trim();if(/QUOTED-PRINTABLE/.test(bosh))v=qp(v);v=v.replace(/\\([,;\\])/g,'$1');if(kal==='FN')nom=v;else if(kal==='N'){const p=v.split(';');n=[p[1],p[2],p[0]].filter(Boolean).join(' ')}else if(kal==='TEL'){const r=raqam(v.replace(/^tel:/i,''));if(r)tel.push([/CELL|MOBILE/.test(bosh)?1:0,r])}}
  tel.sort((a,b)=>b[0]-a[0]);if((nom||n)&&tel.length)o.push({nom:(nom||n).trim(),tel:tel[0][1]})}return o}
-const soni=()=>rd(F,[]).length;
-module.exports={top,qosh,vcf,soni,tek,raqam};
+const soni=()=>rd(F,[]).length,hammasi=()=>rd(F,[]);
+module.exports={hammasi,top,qosh,vcf,soni,tek,raqam};

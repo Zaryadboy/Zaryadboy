@@ -25,6 +25,8 @@ ODAMLARGA XABAR (Telegram)
 - "Onamga kech boraman deb yoz", "Aziz akaga ertaga kelaman deb yubor". Ism va matnni ko'rsatib, bir marta so'raydi, keyin yuboradi.
 - Kontaktda yo'q odamlar va mijozlar: akkauntingizga yozgan (yoki o'zingiz yozgan) odamning ismi, username'i va vaqtini bulutdagi Kotib eslab qoladi, xabar matnini emas. "Kim yozdi?", "Oxirgi yozgan odamga ... deb yoz", "Shu odamni Mijoz Jasur deb saqla".
 - Username'i ham, raqami ham yo'q odamga faqat u oxirgi 24 soatda yozgan bo'lsa yubora oladi (Telegram qoidasi).
+- Hammaga: "nechta kontaktim bor?", "hammaga Yangi yil muborak deb yubor", "faqat saqlanganlarga", "Aziz akadan boshqa hammaga". Avval ro'yxatni ko'rsatib so'raydi. Sekin ketadi, kuniga ko'pi bilan 40 kishi. "Tarqatmani to'xtat", "davom ettir", "qayerga yetdi?".
+- Reklama uchun ishlatmang: odamlar shikoyat qilsa, Telegram akkauntni cheklaydi.
 - Raqamsiz odam: "Azizning username'i @... deb saqla". Yangi kontakt qo'shilsa, faylni qayta yuboring.
 - Noutbukda Telegram ochiq akkauntingizdan ketadi. Noutbuk yoniq va qulflanmagan bo'lsin. Raqamlar noutbukda qoladi, AI ga berilmaydi.
 
