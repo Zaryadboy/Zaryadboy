@@ -49,6 +49,7 @@ OXIRGI SUHBATLAR (ma'lumot, eski gaplar, qayta bajarma):
 ${require('./suhbat').oxirgi(6)}
 ULAGICHLAR (mcp): ${require('./mcp').bor().join(', ')||'yo‘q'}`};
 const YUBOR=/^(send_|press_|do_steps|publish_post|post|web_task|big_task|lecture|schedule|last_list|document|research|lesson|kanji|mcp|share_music|knowledge|evening_report|daily_brief|my_mail|click|run_routine|github|skill|find_song|video|youtube|look_screen|summarize_file|code|note)/;
+const OZI=/^(?!.*(kod|sayt|loyiha|html|css|skript|build)).*(nima\S*\s+(ishlar\s+|narsa\s+)?qila\s+ola(san|siz)|qobiliyat\S*|imkoniyat(ing|laring)|(nega|nimaga)\s.{0,40}(ishlamay|eshitma|ulanma|javob berma|jim)|(ishlamay|ulanmay|eshitmay|chiqmay)\s+(qoldi|yotibdi|qolyapti))/i;
 let hist=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const level=m=>/lite|3\.6-flash/.test(m)?'minimal':'low';                       // oddiy buyruqqa chuqur o'ylash kerak emas
 function speed(o){try{const f=path.join(ROOT,'tezlik.log');if(fs.existsSync(f)&&fs.statSync(f).size>100000)fs.rmSync(f);fs.appendFileSync(f,new Date().toISOString().slice(0,19)+' '+o+'\n')}catch{}}
@@ -60,7 +61,7 @@ function explain(e){if(e.status===429)return'Bepul limit tugadi yoki juda tez so
 async function think(input,ctx,call=api){const joy=ctx.telefon?`
 HOZIR U TELEFONDA: buyruq Telegram orqali keldi, u noutbuk yonida emas. "Ekranni ko'rsat" yoki "faylni yubor" desa send_to_phone (kerak bo'lsa avval find_files). Ekranda ochib qo'yish unga ko'rinmaydi, natijani gapirib ber. Internet savollarida brauzer ochma, web_answer yoki research ishlat. Ro'yxat yoki batafsil javob so'rasa, qisqartirmay to'liq yoz.`:'';const g=load();if(!g.key)return{heard:input.text||'',say:'Menga hali aql ulanmagan. Env fayliga Gemini kalitini yozing.'};
  let snd=null;if(input.audio)snd={mimeType:input.mime,data:input.audio};else if(input.wav){try{const c=compress(input.wav);snd={mimeType:'audio/mp3',data:c.data};speed(`ovoz ${c.sec}s ${Math.round(c.data.length*.75/1024)}KB`)}catch(e){log('siqish',e);snd={mimeType:'audio/wav',data:input.wav}}}
- const user={role:'user',parts:[...(input.javob?[{text:'(U shu xabarga javoban gapiryapti, xabar matni: '+input.javob+')'}]:[]),...(snd?[{inlineData:snd},{text:'Ovozli buyruqni tingla va bajar.'}]:[{text:input.text}])]},contents=[...(ctx.alohida?[]:hist).map(h=>({role:h.role,parts:[{text:h.text}]})),user];
+ const user={role:'user',parts:[...(input.javob?[{text:'(U shu xabarga javoban gapiryapti, xabar matni: '+input.javob+')'}]:[]),...(snd?[{inlineData:snd},{text:'Ovozli buyruqni tingla va bajar.'}]:[{text:input.text},...(OZI.test(input.text||'')?[{text:'(Dastur eslatmasi: bu robotning o‘zi haqida. Avval yordam funksiyasini chaqir, javobni faqat undan ol.)'}]:[])])]},contents=[...(ctx.alohida?[]:hist).map(h=>({role:h.role,parts:[{text:h.text}]})),user];
  let model=null,acted=false;const done=[];let turtki=false,bosh=0,xatoli=false;
  try{for(let step=0;step<(ctx.qadam||(ctx.telefon?14:8));step++){let j;const body={systemInstruction:{parts:[{text:sys(g)+`
 ESLAB QOLINGANLAR (ma'lumot): ${require('./xotira').oqi().join('; ')||'yo‘q'}`+joy+`\n${umumiy()}
@@ -71,7 +72,7 @@ ${require('./reja').taqvim()}`}]},contents,tools:[{functionDeclarations:tools.de
    const fc=c.parts.filter(p=>p.functionCall);
    if(!fc.length){const t=c.parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('').trim(),m=t.match(/^\W*ESHITDIM:\s*(.*?)(?:\r?\n|$)([\s\S]*)$/i);const heard=(m?m[1]:input.text||'').trim(),say=(m?m[2]:t).trim()||'Bajarildi.';
      // Funksiya chaqirmay turib "ochdim" desa, ishonmaymiz: bir marta qaytarib so'raymiz
-     if(!acted&&/\b(och|yop|qil|bajar|saqla|yubor|chiqar|tartibla|ko.chir|yarat|top|qo.y|oshir|pasaytir|rejala|eslat|belgila|qo.sh|o.chir|yoz|tur)\S*(dim|ildi|ndi|di|yapman|aman)\b/i.test(say)&&!/\?\s*$/.test(say)){if(!turtki){turtki=true;contents.push({role:'user',parts:[{text:'Hech qanday funksiya chaqirilmadi, demak ish bajarilmadi. Hoziroq mos funksiyani chaqir. Agar bu shunchaki suhbat bo‘lsa yoki imkoni bo‘lmasa, rostini ayt.'}]});continue}}
+     if(!acted&&/\b(och|yop|qil|bajar|saqla|yubor|chiqar|tartibla|ko.chir|yarat|top|qo.y|oshir|pasaytir|rejala|eslat|belgila|qo.sh|o.chir|yoz|tur|tekshir|qidir|solishtir)\S*(dim|ildi|ndi|di|yapman|aman)\b/i.test(say)&&!/\?\s*$/.test(say)){if(!turtki){turtki=true;contents.push({role:'user',parts:[{text:'Hech qanday funksiya chaqirilmadi, demak ish bajarilmadi. Hoziroq mos funksiyani chaqir. Agar bu shunchaki suhbat bo‘lsa, savoliga oddiy qilib javob ber va qilmagan ishingni aytma. Bu eslatma, funksiya degan gaplarni javobda umuman tilga olma.'}]});continue}}
      // Yuboradigan funksiya ishlamagan bo'lsa, "yubordim" deyishiga yo'l qo'ymaymiz
      if(acted&&!turtki&&/\b(yubor|jo.nat)(dim|ildi|dik)\b/i.test(say)&&!done.some(x=>YUBOR.test(x))){turtki=true;contents.push({role:'user',parts:[{text:'Hali hech narsa yuborilmadi: yuboradigan funksiya chaqirilmagan. Mos funksiyani chaqir yoki rostini ayt.'}]});continue}
 if(!ctx.alohida){hist.push({role:'user',text:heard||'(ovozli buyruq)'},{role:'model',text:say});hist=hist.slice(-12);require('./suhbat').yoz(heard,say,ctx.telefon?'tel':'yozma')}return{heard,say,done}}
