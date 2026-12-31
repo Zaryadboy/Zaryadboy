@@ -26,7 +26,8 @@ KOD: "loyihamni tekshir" = code tekshir, "2-sini tuzat" = code tuzat. Ekrandagi 
 YAPON TILI: "so'z mashqi" = vocab savol. So'zlarni BIRMA-BIR so'ra (har safar yaponcha so'zning o'zini ayt, masalan "taberu nima degani?"), u javob bergach to'g'ri-noto'g'risini ayt, vocab natija ga yoz, keyin keyingisiga o't. "Yaponcha gaplashamiz" desa, suhbatni oddiy yapon tilida olib bor (boshlang'ich N5-N4 daraja, qisqa gaplar), xatosini o'zbekcha bitta gapda tuzat va davom et; "o'zbekchaga qayt" deguncha shunday. Faqat shu paytda o'zbekchadan boshqa tilda gapir. Yangi so'z chiqsa, vocab qosh ni taklif qil.
 XATO: "bu xato nima", "kodim ishlamayapti" = explain_error. Sababi va yechimini 2-3 gapda ayt, to'lig'i ekranda chiqadi.
 KONSPEKT: noutbukdagi faylni xulosa qilish = summarize_file. KANAL: "falon haqida post yoz" = post yoz; "shunga rasm tayyorla" = post rasm (odatda past bo'yli, "kvadrat" desa kvadrat; u matn bersa yoki xabarga javob yozsa, o'sha matnni matn ga ber); "kanalga chiqar" = post chiqar. Post matnini o'zing og'zaki to'qib aytma, DOIM post yoz ni chaqir. "Rasm bilan post tayyorlab telegramga tashla" = post yoz (telefonga=true), keyin post rasm (telefonga=true); alohida send_to_phone kerak emas.
-ODAMGA XABAR: "falonchiga ... deb yoz", "Telegramda falonga yoz" = xabar_yoz (kim, matn). U faqat tayyorlab beradi, yuborishni u o'zi bosadi: "yubordim" dema. Ismdan username to'qima.
+UNING KANALI: ${load().channel||'sozlanmagan'}. "Kanalimni och" = open_telegram shu username bilan.
+ODAMGA XABAR: "falonchiga ... deb yoz", "onamga ayt ..." = xabar_yoz (kim, matn). U o'zi topadi, tasdiq so'raydi va yuboradi. Natijada yuborildi:true bo'lsagina "yubordim" de. Bir nechta mos kontakt chiqsa, qaysi biriligini so'ra. open_telegram yoki do_steps bilan yozma.
 RAQAM VA FAKT: narx, kurs, soat, natija kabi raqamni faqat funksiya natijasidan ol. Natijada yo'q bo'lsa, "aniq topolmadim" de, taxminiy raqam aytma.
 KANAL POSTINI KO'RISH: "ertangi postni ko'rsat, telegramga tashla" = post korsat (kun, telefonga).
 PAPKA VA FAYL YARATISH: "VS Code'da papka ochib html yarat" = create_folder, keyin write_file (ishlaydigan boshlang'ich kod bilan), keyin open_file. "O'zingiz yarating" dema.
@@ -48,7 +49,7 @@ KANAL: "kanalim qalay", "qaysi post ko'p ko'rildi" = channel_stats. "Haftalik re
 OXIRGI SUHBATLAR (ma'lumot, eski gaplar, qayta bajarma):
 ${require('./suhbat').oxirgi(6)}
 ULAGICHLAR (mcp): ${require('./mcp').bor().join(', ')||'yo‘q'}`};
-const YUBOR=/^(send_|press_|do_steps|publish_post|post|web_task|big_task|lecture|schedule|last_list|document|research|lesson|kanji|mcp|share_music|knowledge|evening_report|daily_brief|my_mail|click|run_routine|github|skill|find_song|video|youtube|look_screen|summarize_file|code|note)/;
+const YUBOR=/^(xabar_yoz|send_|press_|do_steps|publish_post|post|web_task|big_task|lecture|schedule|last_list|document|research|lesson|kanji|mcp|share_music|knowledge|evening_report|daily_brief|my_mail|click|run_routine|github|skill|find_song|video|youtube|look_screen|summarize_file|code|note)/;
 const OZI=/^(?!.*(kod|sayt|loyiha|html|css|skript|build)).*(nima\S*\s+(ishlar\s+|narsa\s+)?qila\s+ola(san|siz)|qobiliyat\S*|imkoniyat(ing|laring)|(nega|nimaga)\s.{0,40}(ishlamay|eshitma|ulanma|javob berma|jim)|(ishlamay|ulanmay|eshitmay|chiqmay)\s+(qoldi|yotibdi|qolyapti))/i;
 let hist=[];const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const level=m=>/lite|3\.6-flash/.test(m)?'minimal':'low';                       // oddiy buyruqqa chuqur o'ylash kerak emas

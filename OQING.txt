@@ -20,6 +20,12 @@ TELEGRAMDAN BOSHQARISH
 2. Soat yonidagi belgi (o'ng tugma) - "Telegramni ulash". Chiqqan 6 xonali kodni botga yuboring.
 3. Botga ovozli xabar yuboring yoki yozing. Noutbuk yoniq bo'lishi kerak. To'xtatish: /stop
 
+ODAMLARGA XABAR (Telegram)
+- Bir marta: telefonda Kontaktlar > Eksport (ulashish) qilib, .vcf faylni Zaryadboy botiga yuboring. Yoki Telegramda bitta kontaktni botga ulashing.
+- "Onamga kech boraman deb yoz", "Aziz akaga ertaga kelaman deb yubor". Ism va matnni ko'rsatib, bir marta so'raydi, keyin yuboradi.
+- Raqamsiz odam: "Azizning username'i @... deb saqla". Yangi kontakt qo'shilsa, faylni qayta yuboring.
+- Noutbukda Telegram ochiq akkauntingizdan ketadi. Noutbuk yoniq va qulflanmagan bo'lsin. Raqamlar noutbukda qoladi, AI ga berilmaydi.
+
 REJA VA BUYRUQLAR
 - "Rejamga yoz: soat 3 da yapon tili" - o'sha payt eslatadi. "Bugun nima rejam bor?"
 - "Dars vaqti", "Kod vaqti", "Dam olish vaqti" - bir nechta ishni birdan qiladi. O'zgartirish: "Dars vaqti desam, ... qil".

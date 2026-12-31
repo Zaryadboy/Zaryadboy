@@ -37,6 +37,14 @@ POST VAQTIDA CHIQMADI
 SPOTIFY ISHLAMAYAPTI
 - Spotify ochiqmi va Premium faolmi? O'ng tugma > Ulanishlar > Spotify'ni qayta ulash. Bu ruxsat har 6 oyda yangilanadi.
 
+SPOTIFY PREMIUM TUGASA
+- Aniq qo'shiqni qo'yish, pleylist va Spotify ovozini boshqarish ishlamaydi. Qo'shiq nomini aytsangiz, robot YouTube'dan qo'yadi.
+- Pauza, davom, keyingisi va noutbuk ovozi avvalgidek ishlaydi. Premium qayta yoqilsa, hammasi o'zi tiklanadi.
+
+ODAMGA XABAR YUBORMAYAPTI
+- "Topilmadi" desa: kontaktlar faylini (.vcf) botga yuboring. Noutbuk qulflanmagan, Telegram ochiq bo'lsin.
+- Raqami Telegramda yashirilgan odamga: "falonchining username'i @... deb saqla" deng.
+
 GITHUB ISHLAMAYAPTI
 - Kalit muddati tugagan. github.com > Settings > Developer settings > Fine-grained tokens dan yangisini oling (faqat Read-only), keyin o'ng tugma > Ulanishlar > GitHub.
 
