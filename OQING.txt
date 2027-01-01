@@ -30,6 +30,11 @@ ODAMLARGA XABAR (Telegram)
 - Raqamsiz odam: "Azizning username'i @... deb saqla". Yangi kontakt qo'shilsa, faylni qayta yuboring.
 - Noutbukda Telegram ochiq akkauntingizdan ketadi. Noutbuk yoniq va qulflanmagan bo'lsin. Raqamlar noutbukda qoladi, AI ga berilmaydi.
 
+YILLIK REJA
+- "Yillik rejamni ko'rsat" yoki soat yonidagi belgi, o'ng tugma, "Yillik rejam": 12 oy bitta oynada.
+- "Yillik rejamga N4 imtihonini qo'sh, iyulgacha", "Minna 20-dars qadamini bajardim", "kanal maqsadim 40 foiz bo'ldi".
+- Oynada maqsad nomini bossangiz, qadamlari ochiladi. Telefondan so'rasangiz, rasmini yuboradi. Dushanba va oy boshida tonggi xabarda eslatadi.
+
 REJA VA BUYRUQLAR
 - "Rejamga yoz: soat 3 da yapon tili" - o'sha payt eslatadi. "Bugun nima rejam bor?"
 - "Dars vaqti", "Kod vaqti", "Dam olish vaqti" - bir nechta ishni birdan qiladi. O'zgartirish: "Dars vaqti desam, ... qil".

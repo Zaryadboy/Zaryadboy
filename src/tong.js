@@ -8,6 +8,7 @@ const gradus=x=>(x<0?'minus '+-x:x)+' daraja';
 async function matn(tarjima){const d=await yig(),o=[`Xayrli tong, ${load().name}!`];if(d.havo)o.push(`${d.havo.shahar==='Tashkent'?'Toshkentda':d.havo.shahar+' shahrida'} hozir ${gradus(d.havo.hozir)}, kunduzi ${gradus(d.havo.max)}gacha, ${d.havo.holat}.${d.havo.holat==='qor'?' Issiqroq kiyining.':d.havo.yogin>=50?' Soyabon oling.':''}`);
  if(d.taqvim.length)o.push('Taqvimda: '+d.taqvim.slice(0,8).map(x=>(x.vaqt==='kun bo‘yi'?'':x.vaqt.split('–')[0]+' da ')+x.nomi).join('; ')+'.');
  o.push(d.reja.length?`Bugungi rejangiz: ${d.reja.slice(0,8).map(x=>(x.soat?x.soat+' da ':'')+x.matn).join('; ')}.`:d.taqvim.length?'':'Bugunga reja yozilmagan, aytsangiz qo‘shib qo‘yaman.');
+ o.push(require('./yil').eslatma());
  const kp=require('./navbat').korinish(reja.kun());if(kp.length)o.push('Bugun kanalga chiqadi: '+kp.map(x=>x.soat+' da '+x.matn.split('\n')[0].slice(0,70)).join('; ')+'.');
  if(d.yangiliklar.length){const t=await tarjima(d.yangiliklar).catch(()=>null);if(t)o.push('Yangiliklar. '+t)}return o.filter(Boolean).join('\n\n')}
 module.exports={yig,matn};
