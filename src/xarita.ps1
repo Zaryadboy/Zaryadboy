@@ -54,10 +54,11 @@ function Yozuvlar($ekW,$ekH){
   $b=New-Object System.Drawing.Bitmap $ekW,$ekH; $g=[System.Drawing.Graphics]::FromImage($b); $ms=New-Object IO.MemoryStream; $b2=$null
   try{ $g.CopyFromScreen(0,0,0,0,$b.Size); $b2=New-Object System.Drawing.Bitmap $b,([int]($ekW*$k)),([int]($ekH*$k)); $b2.Save($ms,[System.Drawing.Imaging.ImageFormat]::Bmp); $ms.Position=0
     $d=Kut ($BD::CreateAsync([System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($ms))) $BD
-    $s=Kut ($d.GetSoftwareBitmapAsync()) $SB; $o=Kut ($e.RecognizeAsync($s)) $OR
-    $l=@(foreach($q in $o.Lines){ $x1=1e9;$y1=1e9;$x2=0;$y2=0; foreach($z in $q.Words){ $r=$z.BoundingRect; $x1=[Math]::Min($x1,$r.X);$y1=[Math]::Min($y1,$r.Y);$x2=[Math]::Max($x2,$r.X+$r.Width);$y2=[Math]::Max($y2,$r.Y+$r.Height) }
-      @{n="$($q.Text)";x=[int]($x1/$k);y=[int]($y1/$k);w=[int](($x2-$x1)/$k);t=[int](($y2-$y1)/$k);h=[ZX]::Nuqta([int](($x1+$x2)/2/$k),[int](($y1+$y2)/2/$k))} })
-    @{list=$l;til="$($e.RecognizerLanguage.LanguageTag)"}
+    $s=Kut ($d.GetSoftwareBitmapAsync()) $SB
+    $dv=@($e); $rl=@($OE::AvailableRecognizerLanguages | Where-Object { $_.LanguageTag -like 'ru*' })[0]; if($rl -and $e.RecognizerLanguage.LanguageTag -notlike 'ru*'){ $e2=$OE::TryCreateFromLanguage($rl); if($e2){$dv+=$e2} }
+    $l=@(foreach($ee in $dv){ $o=Kut ($ee.RecognizeAsync($s)) $OR; $ru=[int]($ee.RecognizerLanguage.LanguageTag -like 'ru*'); foreach($q in $o.Lines){ $x1=1e9;$y1=1e9;$x2=0;$y2=0; foreach($z in $q.Words){ $r=$z.BoundingRect; $x1=[Math]::Min($x1,$r.X);$y1=[Math]::Min($y1,$r.Y);$x2=[Math]::Max($x2,$r.X+$r.Width);$y2=[Math]::Max($y2,$r.Y+$r.Height) }
+      @{n="$($q.Text)";ru=$ru;x=[int]($x1/$k);y=[int]($y1/$k);w=[int](($x2-$x1)/$k);t=[int](($y2-$y1)/$k);h=[ZX]::Nuqta([int](($x1+$x2)/2/$k),[int](($y1+$y2)/2/$k))} } })
+    @{list=$l;til="$($e.RecognizerLanguage.LanguageTag)";tillar=(@($OE::AvailableRecognizerLanguages | ForEach-Object { $_.LanguageTag }) -join ',')}
   }finally{ $g.Dispose();$b.Dispose(); if($b2){$b2.Dispose()}; $ms.Dispose() } }
 while($null -ne ($q=[Console]::In.ReadLine())){
   $r=@{id=0;ok=$true}
@@ -72,10 +73,10 @@ while($null -ne ($q=[Console]::In.ReadLine())){
         $os=@(); $l=New-Object System.Collections.ArrayList; $n=-1
         foreach($w in (Royxat $c.men)){ $n++; $o=Bayon $w
           if($o.proc -match $c.yopiq){ $o.yopiq=$true; $os+=$o; continue }
-          if($sw.ElapsedMilliseconds -gt 9000 -or $l.Count -ge 420){ $o.ulgurmadi=$true; $os+=$o; continue }
+          if($sw.ElapsedMilliseconds -gt 9000 -or $l.Count -ge 800){ $o.ulgurmadi=$true; $os+=$o; continue }
           $bor=0
           try{ $root=$A::FromHandle([IntPtr]$w.h); $s=$cr.Activate(); try{ $f=$root.FindAll([System.Windows.Automation.TreeScope]::Descendants,$kor) }finally{ $s.Dispose() }
-            foreach($e in $f){ if($bor -ge 170){break}
+            foreach($e in $f){ if($bor -ge 350){break}
               $b=$e.Cached.BoundingRectangle; if($b.IsEmpty -or $b.Width -lt 5 -or $b.Height -lt 5){continue}
               $x=[int]($b.X+$b.Width/2); $y=[int]($b.Y+$b.Height/2); if($x -lt 0 -or $y -lt 0 -or $x -ge $ekW -or $y -ge $ekH){continue}
               $t=$turlar[($e.Cached.ControlType.ProgrammaticName -replace '^ControlType\.','')]
@@ -86,7 +87,7 @@ while($null -ne ($q=[Console]::In.ReadLine())){
           }catch{ $o.xato="$($_.Exception.Message)" }
           $o.soni=$bor; $os+=$o }
         $r.oynalar=@($os); $r.list=@($l); $r.ms=$sw.ElapsedMilliseconds }
-      'yozuv'{ $z=Yozuvlar $ekW $ekH; $r.list=@($z.list); $r.til=$z.til }
+      'yozuv'{ $z=Yozuvlar $ekW $ekH; $r.list=@($z.list); $r.til=$z.til; $r.tillar=$z.tillar }
       'qayta'{ # bosishdan oldin: o'sha element hali joyidami, nomi o'shami
         $e=$script:el[[int]$c.e]; if($null -eq $e){throw 'yoq'}; if($e.Current.IsOffscreen){throw 'korinmaydi'}
         if("$($e.Current.Name)" -ne "$($e.Cached.Name)"){throw 'ozgardi'}; if(-not $e.Current.IsEnabled){throw 'ochirilgan'}
