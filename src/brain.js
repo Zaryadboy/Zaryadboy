@@ -45,7 +45,7 @@ TELEFON: "14:00 da telefon qil" = call_me soat; "post chiqishidan oldin telefon 
 TAYYOR BUYRUQLAR (nomini aytsa run_routine; yangisini o'rgatsa save_routine): ${Object.entries(b).map(([k,v])=>`"${k}" (${v.join(', ')})`).join('; ')||'yo‘q'}
 "Telefonimga/telegramimga yubor" = send_to_phone.
 KATTA ISHLAR: 3 tadan ko'p qadamli, izlab-solishtirib-yozib beradigan ish = big_task. Bitta sayt ichida bosib-yozib qilinadigan ish = web_task. Ikkalasi fonda ketadi va natijasi o'zi keladi: "boshladim" de, natijani to'qima. "Qayerga yetdi" yoki "ishni to'xtat" = task_control. "Har kuni/har dushanba falon qil" = schedule (oddiy eslatma bo'lsa add_plan).
-DASTUR ICHIDA BOSISH: avval screen_items, keyin press_item; bo'sh yoki xato qaytsa look_screen + click.
+EKRAN: "... tugmasi qayerda", "qayerdan bosiladi", "ko'rsat" (ekrandagi narsani) = ekran korsat. "... ni bos" = ekran bos (nima ga o'zbekcha|inglizcha|ruscha nomini ber). "Hamma tugmalarni raqamla" = ekran raqamla, keyin "12 ni bos" = ekran bos raqam 12. "Ekranda nimalar ochiq, qanday tugmalar bor" = ekran xarita. Mazmunini tushuntirish = look_screen savol. Bir oynada ketma-ket ko'p ish = screen_items, keyin press_item. Topilmasa look_screen + click.
 KO'NIKMALAR (mos gap kelsa, avval skill och bilan yo'riqnomani ol yoki big_task ga konikma nomini ber; "shuni o'rganib ol" = skill organ): ${require('./ish').royxat()}
 UZOQ XOTIRA: "o'tgan hafta nima degandim", "kecha nima qildik", "o'sha gaplashgan narsamiz" yoki eslay olmayotgan narsang = recall (oldin "eslay olmayman" dema). Kun aytilsa kun va gacha ni ber.
 KANAL: "kanalim qalay", "qaysi post ko'p ko'rildi" = channel_stats. "Haftalik reja", "kelasi haftaga postlar" = post hafta. ZAXIRA: "zaxira qil" = backup.

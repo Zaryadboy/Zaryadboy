@@ -14,6 +14,7 @@ Mainstream voice assistants do not offer a proper Uzbek experience. Zaryadboy is
 
 - **Voice:** wake word, live conversation, Uzbek text-to-speech that runs locally on the laptop
 - **Computer:** opens and focuses apps, controls the browser, volume and media, finds and organises files
+- **Screen:** maps every open window, the taskbar and on-screen text, highlights where a button is, clicks it by name or number
 - **Multi-step commands:** "open Google, type YouTube, then find the most popular HTML course and play it"
 - **Documents:** creates, reads and edits Word, Excel, PowerPoint and PDF files
 - **Study:** Japanese vocabulary drills, daily kanji, lecture recording and summaries, focus timer

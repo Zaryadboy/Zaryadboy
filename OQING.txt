@@ -49,6 +49,10 @@ YANGI IMKONIYATLAR
 - "So'z mashqi": 5 ta yaponcha so'z so'raydi, xatolaringizni ertaga takrorlaydi. "Yangi so'z qo'sh: neko, mushuk".
 - "Yaponcha gaplashamiz" / "o'zbekchaga qayt".
 - Konspekt: botga PDF yoki rasm yuboring, yoki "falon faylni xulosa qil" deng (14 MB gacha).
+- EKRAN: butun ekranni ko'radi (hamma oyna, vazifalar paneli, ish stoli, yozuvlar).
+  "Wi-Fi qayerda, ko'rsat": qizil ramka bilan ko'rsatadi. "Saqlashni bos": topib bosadi.
+  "Hamma tugmalarni raqamla", keyin "12 ni bos". "Ekranda qanday tugmalar bor?"
+  To'lov, parol va bank oynasiga tegmaydi. Yuborish va o'chirishdan oldin so'raydi. Topolmasa, taxmin qilmaydi.
 - "Bu xato nima?": ekrandagi kod xatosini tushuntiradi.
 - "Falon qo'shiqni mp3 qilib tashla": noutbukdagi fayl yoki erkin litsenziyali musiqa; bo'lmasa havolasi.
 - "25 daqiqa ishlayman", "Bugun 40 bet o'qidim", "Yozib qo'y: ...", "Batareya qancha?", "Noutbukni qulfla".

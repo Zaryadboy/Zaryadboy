@@ -10,6 +10,7 @@ Windows uchun Electron dasturi (oddiy JavaScript, framework yo'q). Miyasi: Gemin
 | `src/main.js` | Dasturning boshi: oyna, menyu, xabarlar |
 | `src/brain.js` | Zaryadboyning fe'l-atvori va qoidalari (tizim matni), Gemini so'rovlari |
 | `src/tools.js` | Bajara oladigan ishlari. Yangi ish shu yerga qo'shiladi |
+| `src/xarita.js`, `xarita.ps1`, `chiz.js`, `ui/chiz.*` | Butun ekran: tugmalar (UI Automation), yozuvlar (Windows OCR), nomsiz belgilar (AI, qayta tasdiq bilan); qizil ramka va raqamlar |
 | `src/telegram.js` | Telegram bot buyruqlari (/screen, /live, /telefon ...) |
 | `src/post.js`, `navbat.js`, `uslub.js` | Kanal postlari, navbat, post va rasm uslubi |
 | `src/qongiroq.js`, `qongiroq-kod/` | Zapas akkaunt orqali qo'ng'iroq (Python qismi alohida) |
