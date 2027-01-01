@@ -30,6 +30,11 @@ ODAMLARGA XABAR (Telegram)
 - Raqamsiz odam: "Azizning username'i @... deb saqla". Yangi kontakt qo'shilsa, faylni qayta yuboring.
 - Noutbukda Telegram ochiq akkauntingizdan ketadi. Noutbuk yoniq va qulflanmagan bo'lsin. Raqamlar noutbukda qoladi, AI ga berilmaydi.
 
+O'QUV TRACKERI
+- Ertalab bugungi kanji va grammatika keladi. Kechki 21:00 dan keyin (noutbukda ishlab o'tirgan bo'lsangiz) Telegramda tugmalar chiqadi: qilganingizni bosing, telefon soatini tanlang, "Tayyor". Kecha belgilanmay qolsa, ertalab so'raydi.
+- "Bugun nima o'rganaman?", "kanji va sportni qildim, telefonda 2 soat o'tirdim", "hafta natijam", "telefon limitim 3 soat".
+- Kun o'tdi = 3 ta belgi. Hafta va oy oxirida natija keladi. Jadval tracker.json da, yangi oy uchun yangilanadi.
+
 YILLIK REJA
 - "Yillik rejamni ko'rsat" yoki soat yonidagi belgi, o'ng tugma, "Yillik rejam": 12 oy bitta oynada.
 - "Yillik rejamga N4 imtihonini qo'sh, iyulgacha", "Minna 20-dars qadamini bajardim", "kanal maqsadim 40 foiz bo'ldi".

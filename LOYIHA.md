@@ -73,6 +73,9 @@ Kalit almashsa va u bulutda ham ishlatilsa (Gemini, Telegram, Kotib), oxirida `B
 - `src/tools.js` ichida `do_steps` (bir gapdagi bir necha qadam), `korsat` (faylni oldinga chiqarish), `UZUN` (har ishning vaqt chegarasi).
 - `ovoz-kod/ishchi.mjs` ichida `Zich`: gaplar orasidagi ortiqcha jimlikni kesadi. Pauza uzunligi shu yerda (`ich`, `oxir`, 1 birlik = 10 ms).
 
+### O'quv trackeri
+- `src/trek.js`. Jadval `tracker.json` da (shaxsiy, GitHub'ga chiqmaydi): `{"nom":"...","yetarli":3,"bandlar":["Kanji","Grammatika","IT","Sport"],"limit":3,"kunlar":{"2027-02-01":{"kanji":"会 同 事 自","gram":"..."},"2027-02-27":{"kanji":"Takror: 1–7","gram":"...","takror":[1,7]}},"belgi":{}}`. Yangi oyda `kunlar` ga qo'shiladi, `belgi` ga tegilmaydi.
+
 ### Yillik reja
 - `src/yil.js` (yil.json), `src/preload-yil.js`, `ui/yil.html`, `ui/yil.js`. Asbob nomi: `year_plan`.
 

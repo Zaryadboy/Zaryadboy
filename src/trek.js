@@ -1,0 +1,31 @@
+// Oylik tracker: har kungi kanji va grammatika (tracker.json da), kechqurun belgilash, hafta natijasi. 3 ta belgi = kun o'tdi
+const {rd,wr}=require('./fayl'),{kun}=require('./reja');const F='tracker.json',HK=['Ya','Du','Se','Ch','Pa','Ju','Sh'],B0=['Kanji','Grammatika','IT','Sport'];
+const ol=()=>rd(F,{}),bor=()=>!!ol().kunlar,D=k=>new Date(k+'T12:00'),sur=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return kun(d)},band=t=>t.bandlar||B0;
+const kunda=(k=kun())=>ol().kunlar?.[k]||null,belgi=(t,k)=>t.belgi?.[k]||null,ball=(t,k)=>Object.values(belgi(t,k)?.b||{}).filter(Boolean).length,yetarli=t=>t.yetarli||3;
+const nomi=k=>`${+k.slice(8)}-${['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'][+k.slice(5,7)-1]}`;
+// kun uchun kanji belgilari; takror kunida o'sha kunlarning hammasi
+function kanjilar(k=kun()){const t=ol(),x=t.kunlar?.[k];if(!x)return null;const o=s=>[...String(s||'')].filter(c=>/\p{Script=Han}/u.test(c));const l=x.takror?Object.keys(t.kunlar).filter(y=>y.slice(0,7)===k.slice(0,7)&&+y.slice(8)>=x.takror[0]&&+y.slice(8)<=x.takror[1]).flatMap(y=>o(t.kunlar[y].kanji)):o(x.kanji);return l.length?[...new Set(l)]:null}
+const hammasi=()=>new Set(Object.values(ol().kunlar||{}).flatMap(x=>[...String(x.kanji||'')]));
+const ish=(k=kun())=>{const x=kunda(k);return x?`📋 ${nomi(k)}, ${HK[D(k).getDay()]}\n🈁 Kanji: ${x.kanji}\n📖 Grammatika: ${x.gram}\n💻 IT   🏃 Sport`:''};
+// tonggi qo'shimcha: bugungi ish va kechagi holat
+function tong(k=kun()){const t=ol();if(!t.kunlar?.[k])return'';const o=[ish(k)],a=sur(k,-1),b=sur(k,-2),K=y=>t.kunlar[y]&&belgi(t,y)&&ball(t,y)<yetarli(t);if(K(a)&&K(b))o.push(`⚠️ Ikki kun ketma-ket ${yetarli(t)} ta belgi yig‘ilmadi. Bugun hech bo‘lmasa minimumini qiling: 1 ta kanji, 2 ta gap, 10 daqiqa kod, 5 daqiqa mashq.`);else if(K(a))o.push('Kecha yetmay qoldi. Bugunni qoldirmang: ketma-ket 2 kun mumkin emas.');return o.join('\n\n')}
+const ochiq=k=>!!kunda(k)&&k<=kun();
+function yoz(k,f){const t=ol();if(!t.kunlar?.[k])return{xato:'Trackerda bunday kun yo‘q'};if(k>kun())return{xato:'Bu kun hali kelmagan'};t.belgi=t.belgi||{};const y=t.belgi[k]=t.belgi[k]||{b:{}};f(y,t);wr(F,t);return{kun:k,belgilar:band(t).map(b=>(y.b[b]?'✅ ':'▫️ ')+b),jami:ball(t,k),yetarli:ball(t,k)>=yetarli(t),...(y.tel!=null?{telefon_soat:y.tel}:{})}}
+// Telegramdagi tugmalar: R<kun>.<amal>
+const S=[1,2,3,4,5,6,8];
+function tugma(k){const t=ol(),y=belgi(t,k)||{b:{}},d=(x,a)=>({text:x,callback_data:'R'+k+'.'+a}),b=band(t).map((n,i)=>d((y.b[n]?'✅ ':'⬜️ ')+n,'b'+i));return[b.slice(0,2),b.slice(2,4),...(b.length>4?[b.slice(4,8)]:[]),S.map(n=>d((y.tel===n?'📱':'')+n,'t'+n)),[d('Tayyor','ok')]]}
+const savol=k=>`📋 ${nomi(k)}: nimalarni qildingiz?\n${kunda(k)?.kanji} · ${kunda(k)?.gram}\n\nBajarganingizni bosing. Pastdagi raqamlar: telefonda necha soat o‘tirdingiz.`;
+function bosildi(data){const m=/^R(\d{4}-\d\d-\d\d)\.(b\d|t\d|ok)$/.exec(data||'');if(!m||!ochiq(m[1]))return null;const k=m[1],a=m[2],t=ol();if(a==='ok'){yoz(k,()=>{});return{k,tugadi:natija(k)}}yoz(k,y=>{if(a[0]==='b'){const n=band(t)[+a[1]];if(n)y.b[n]=!y.b[n]}else y.tel=y.tel===+a[1]?null:+a[1]});return{k}}
+function ketma(t,k){let n=0;if(!belgi(t,k))k=sur(k,-1);while(t.kunlar?.[k]&&ball(t,k)>=yetarli(t)){n++;k=sur(k,-1)}return n}
+function natija(k){const t=ol(),n=ball(t,k),y=belgi(t,k),q=ketma(t,k),J=band(t).length;return[n>=yetarli(t)?`${n===J?'🔥 Hammasi bajarildi':'✅ Kun o‘tdi'}: ${n}/${J}.${q>1?' Ketma-ket '+q+' kun!':''}`:`${n}/${J}. Bugun yetmadi, mayli. Ertaga qoldirmang.`,y?.tel!=null&&t.limit?(y.tel<=t.limit?`📱 ${y.tel} soat, limit ichida.`:`📱 ${y.tel} soat, limitdan ${+(y.tel-t.limit).toFixed(1)} soat ko‘p.`):''].filter(Boolean).join('\n')}
+function hisob(k=kun(),davr='hafta'){const t=ol();if(!t.kunlar)return{xato:'Tracker hali kiritilmagan'};const b=davr==='oy'?k.slice(0,8)+'01':sur(k,-((D(k).getDay()+6)%7)),l=Object.keys(t.kunlar).filter(y=>y>=b&&y<=k).sort(),w=l.filter(y=>belgi(t,y)),T=w.map(y=>belgi(t,y).tel).filter(x=>x!=null);
+ return{davr:nomi(b)+' – '+nomi(k),kunlar:l.length,belgilangan:w.length,otgan_kunlar:w.filter(y=>ball(t,y)>=yetarli(t)).length,bandlar:Object.fromEntries(band(t).map(n=>[n,w.filter(y=>belgi(t,y).b[n]).length+'/'+l.length])),ketma_ket:ketma(t,k),...(T.length?{telefon_ortacha_soat:+(T.reduce((a,c)=>a+c,0)/T.length).toFixed(1)}:{}),...(t.limit?{telefon_limiti:t.limit}:{}),belgilanmagan:l.filter(y=>!belgi(t,y)&&y<k).map(nomi)}}
+function hafta(k=kun()){const oy=D(sur(k,1)).getDate()===1;if(D(k).getDay()!==0&&!oy)return'';const h=hisob(k,oy?'oy':'hafta');if(!h.kunlar)return'';return`🏁 ${oy?'Oy':'Hafta'} natijasi (${h.davr})\nO‘tgan kunlar: ${h.otgan_kunlar}/${h.kunlar}\n${Object.entries(h.bandlar).map(([a,b])=>a+': '+b).join('\n')}${h.telefon_ortacha_soat!=null?'\nTelefon: o‘rtacha '+h.telefon_ortacha_soat+' soat':''}`}
+const TOP=(t,s)=>{const q=String(s).toLowerCase();return band(t).find(n=>n.toLowerCase().startsWith(q.slice(0,4))||q.startsWith(n.toLowerCase().slice(0,4)))||(/kod|dastur|program/.test(q)?band(t).find(n=>n==='IT'):/mashq|yugur|zal/.test(q)?band(t).find(n=>n==='Sport'):null)};
+function bajar(a){const t=ol();if(!t.kunlar)return{xato:'Tracker hali kiritilmagan'};const k=a.kun||kun();
+ if(a.amal==='bugun'){const x=kunda(k);return x?{kun:k,kanji:x.kanji,grammatika:x.gram,...(belgi(t,k)?yoz(k,()=>{}):{belgilar:'hali belgilanmagan'})}:{xato:'Bu kun trackerda yo‘q'}}
+ if(a.amal==='hisob')return hisob(k>kun()?kun():k,a.davr);if(a.amal==='limit'){const n=+a.telefon;if(!(n>0&&n<=24))return{xato:'Necha soat?'};t.limit=n;wr(F,t);return{telefon_limiti:n}}
+ if(a.amal==='belgila'){const l=(a.bandlar||[]).map(s=>/^(hamma|barcha)/i.test(s)?band(t):[TOP(t,s)]).flat(),n=a.telefon==null||a.telefon===''?null:+a.telefon;if(l.includes(null)||l.includes(undefined))return{xato:'Trackerda faqat shular bor: '+band(t).join(', ')};if(!l.length&&n==null)return{xato:'Nimalarni qilganini so‘ra'};if(n!=null&&!(n>=0&&n<=24))return{xato:'Telefon soati noto‘g‘ri'};const r=yoz(k,y=>{for(const x of l)y.b[x]=!a.bekor;if(n!=null)y.tel=n});return r.xato?r:{...r,natija:natija(k)}}return{xato:'noma‘lum amal'}}
+// belgilanmay qolgan kecha
+const kecha=()=>{const k=sur(kun(),-1),t=ol();return t.kunlar?.[k]&&!belgi(t,k)?k:''};
+module.exports={bor,kunda,kanjilar,hammasi,ish,tong,tugma,savol,bosildi,hafta,bajar,kecha,hisob};
